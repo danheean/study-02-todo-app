@@ -352,6 +352,99 @@
         }
 
         /* ============================================================
+           검색 입력 필드 스타일
+           ============================================================ */
+        .search-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px 14px 48px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: all var(--transition-fast), background var(--transition-theme);
+            background: var(--bg-input);
+            color: var(--text-primary);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            background: var(--bg-container);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            pointer-events: none;
+            transition: color var(--transition-fast);
+        }
+
+        .search-container:focus-within .search-icon {
+            color: var(--primary);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gray-200);
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-fast);
+            color: var(--gray-500);
+            font-size: 0.8rem;
+        }
+
+        .search-clear.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-clear:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .search-result-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            padding-left: 4px;
+            display: none;
+        }
+
+        .search-result-info.visible {
+            display: block;
+        }
+
+        .search-result-info .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ============================================================
            필터 탭 스타일
            ============================================================ */
         .filter-tabs {
@@ -359,7 +452,7 @@
             gap: 8px;
             margin-bottom: 24px;
             padding-bottom: 16px;
-            border-bottom: 2px solid var(--gray-100);
+            border-bottom: 2px solid var(--border-light);
             flex-wrap: wrap;
         }
 
@@ -504,6 +597,19 @@
 
         .todo-item .todo-text:hover {
             color: var(--primary);
+        }
+
+        .todo-item .todo-text .search-highlight {
+            background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+            color: #713f12;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        [data-theme="dark"] .todo-item .todo-text .search-highlight {
+            background: linear-gradient(120deg, #854d0e 0%, #a16207 100%);
+            color: #fef9c3;
         }
 
         /* 수정 모드 입력 필드 */
@@ -1099,6 +1205,22 @@
                 <button type="submit">추가</button>
             </form>
 
+            <!-- 검색 -->
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    class="search-input"
+                    id="searchInput"
+                    placeholder="할 일 검색..."
+                    autocomplete="off"
+                >
+                <button class="search-clear" id="searchClear" type="button">✕</button>
+                <div class="search-result-info" id="searchResultInfo">
+                    <span class="highlight" id="searchResultCount">0</span>개의 검색 결과
+                </div>
+            </div>
+
             <!-- 필터 탭 -->
             <nav class="filter-tabs" id="filterTabs">
                 <button type="button" class="active" data-filter="전체">
@@ -1160,9 +1282,11 @@
         // ------------------------------------------------------------
         const STORAGE_KEY = 'todos';
         const THEME_KEY = 'theme';
+        const DEBOUNCE_DELAY = 300; // 디바운스 지연 시간 (ms)
         let todos = [];
         let currentFilter = '전체';
         let currentTheme = 'light';
+        let searchQuery = ''; // 현재 검색어
 
         // ------------------------------------------------------------
         // DOM 요소 참조
@@ -1202,6 +1326,101 @@
         const themeToggle = document.getElementById('themeToggle');
         const themeLabel = document.getElementById('themeLabel');
         const themeIcon = document.getElementById('themeIcon');
+
+        // 검색 요소
+        const searchInput = document.getElementById('searchInput');
+        const searchClear = document.getElementById('searchClear');
+        const searchResultInfo = document.getElementById('searchResultInfo');
+        const searchResultCount = document.getElementById('searchResultCount');
+
+        // ------------------------------------------------------------
+        // 유틸리티 함수
+        // ------------------------------------------------------------
+
+        /**
+         * 디바운스 함수
+         * 연속적인 이벤트 발생 시 마지막 이벤트 후 일정 시간이 지난 뒤에만 함수 실행
+         * @param {Function} func - 실행할 함수
+         * @param {number} delay - 지연 시간 (ms)
+         * @returns {Function} 디바운스가 적용된 함수
+         */
+        function debounce(func, delay) {
+            let timeoutId;
+            return function (...args) {
+                // 이전 타이머가 있으면 취소
+                clearTimeout(timeoutId);
+                // 새로운 타이머 설정
+                timeoutId = setTimeout(() => {
+                    func.apply(this, args);
+                }, delay);
+            };
+        }
+
+        // ------------------------------------------------------------
+        // 검색 관련 함수
+        // ------------------------------------------------------------
+
+        /**
+         * 검색어 설정 및 UI 업데이트
+         * @param {string} query - 검색어
+         */
+        function setSearchQuery(query) {
+            searchQuery = query.trim().toLowerCase();
+
+            // 검색어 지우기 버튼 표시/숨김
+            if (searchQuery) {
+                searchClear.classList.add('visible');
+            } else {
+                searchClear.classList.remove('visible');
+            }
+
+            // 검색 실행 및 렌더링
+            renderTodos();
+        }
+
+        /**
+         * 검색어로 할 일 필터링
+         * @param {Array} todosToFilter - 필터링할 할 일 배열
+         * @returns {Array} 검색어와 일치하는 할 일 배열
+         */
+        function filterBySearch(todosToFilter) {
+            if (!searchQuery) {
+                return todosToFilter;
+            }
+
+            return todosToFilter.filter(todo =>
+                todo.text.toLowerCase().includes(searchQuery)
+            );
+        }
+
+        /**
+         * 텍스트에서 검색어를 하이라이트 처리
+         * @param {string} text - 원본 텍스트
+         * @param {string} query - 검색어
+         * @returns {string} 하이라이트가 적용된 HTML 문자열
+         */
+        function highlightSearchText(text, query) {
+            if (!query) {
+                return escapeHtml(text);
+            }
+
+            const escapedText = escapeHtml(text);
+            const escapedQuery = escapeHtml(query);
+
+            // 대소문자 구분 없이 검색어 찾기
+            const regex = new RegExp(`(${escapedQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+
+            return escapedText.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        /**
+         * 검색어 초기화
+         */
+        function clearSearch() {
+            searchInput.value = '';
+            setSearchQuery('');
+            searchInput.focus();
+        }
 
         // ------------------------------------------------------------
         // 테마 관리 함수
@@ -1374,10 +1593,17 @@
         // 필터링 함수
         // ------------------------------------------------------------
         function getFilteredTodos() {
-            if (currentFilter === '전체') {
-                return todos;
+            let filtered = todos;
+
+            // 카테고리 필터 적용
+            if (currentFilter !== '전체') {
+                filtered = filtered.filter(todo => todo.category === currentFilter);
             }
-            return todos.filter(todo => todo.category === currentFilter);
+
+            // 검색 필터 적용
+            filtered = filterBySearch(filtered);
+
+            return filtered;
         }
 
         function setFilter(filter) {
@@ -1401,20 +1627,33 @@
         function renderTodos() {
             const filteredTodos = getFilteredTodos();
 
+            // 검색 결과 정보 업데이트
+            if (searchQuery) {
+                searchResultCount.textContent = filteredTodos.length;
+                searchResultInfo.classList.add('visible');
+            } else {
+                searchResultInfo.classList.remove('visible');
+            }
+
             // 할 일 목록이 비어있는 경우
             if (filteredTodos.length === 0) {
-                const emptyMsg = currentFilter === '전체'
-                    ? '등록된 할 일이 없습니다.<p>위 입력창에서 새로운 할 일을 추가해보세요!</p>'
-                    : `${currentFilter} 카테고리에 할 일이 없습니다.<p>새로운 할 일을 추가해보세요!</p>`;
+                let emptyMsg;
+                if (searchQuery) {
+                    emptyMsg = `"${escapeHtml(searchQuery)}" 검색 결과가 없습니다.<p>다른 검색어를 입력해보세요.</p>`;
+                } else if (currentFilter === '전체') {
+                    emptyMsg = '등록된 할 일이 없습니다.<p>위 입력창에서 새로운 할 일을 추가해보세요!</p>';
+                } else {
+                    emptyMsg = `${currentFilter} 카테고리에 할 일이 없습니다.<p>새로운 할 일을 추가해보세요!</p>`;
+                }
                 todoList.innerHTML = `<div class="empty-message">${emptyMsg}</div>`;
             } else {
-                // 할 일 목록 렌더링
+                // 할 일 목록 렌더링 (검색어 하이라이트 적용)
                 todoList.innerHTML = filteredTodos.map(todo => `
                     <div class="todo-item ${todo.completed ? 'completed' : ''}" data-id="${todo.id}">
                         <div class="checkbox-wrapper">
                             <input type="checkbox" ${todo.completed ? 'checked' : ''} data-action="toggle">
                         </div>
-                        <span class="todo-text" data-action="edit-start">${escapeHtml(todo.text)}</span>
+                        <span class="todo-text" data-action="edit-start">${highlightSearchText(todo.text, searchQuery)}</span>
                         <span class="category-tag ${todo.category}">${todo.category}</span>
                         <div class="actions">
                             <button class="btn edit-btn" data-action="edit-start">수정</button>
@@ -1638,6 +1877,28 @@
             const todoId = parseInt(todoItem.dataset.id);
             startEditMode(todoId);
         });
+
+        // 검색 입력 (디바운스 적용)
+        const debouncedSearch = debounce((query) => {
+            setSearchQuery(query);
+        }, DEBOUNCE_DELAY);
+
+        searchInput.addEventListener('input', (e) => {
+            debouncedSearch(e.target.value);
+        });
+
+        // 검색어 즉시 반영 (Enter 키)
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                setSearchQuery(searchInput.value);
+            } else if (e.key === 'Escape') {
+                clearSearch();
+            }
+        });
+
+        // 검색어 지우기 버튼
+        searchClear.addEventListener('click', clearSearch);
 
         // 테마 토글 버튼 클릭
         themeToggle.addEventListener('click', toggleTheme);
