@@ -1886,6 +1886,514 @@
             background: var(--primary-dark);
         }
 
+        /* ============================================================
+           설정 모달 스타일
+           ============================================================ */
+        .settings-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .settings-modal.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .settings-modal-content {
+            background: var(--bg-container);
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .settings-modal.visible .settings-modal-content {
+            transform: scale(1);
+        }
+
+        .settings-modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-modal-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all var(--transition-fast);
+        }
+
+        .settings-close:hover {
+            background: var(--gray-100);
+            color: var(--text-primary);
+        }
+
+        .settings-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--gray-50);
+        }
+
+        .settings-tab {
+            flex: 1;
+            padding: 16px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .settings-tab:hover {
+            background: var(--bg-container);
+            color: var(--text-primary);
+        }
+
+        .settings-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: var(--bg-container);
+        }
+
+        .settings-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .settings-panel {
+            display: none;
+        }
+
+        .settings-panel.active {
+            display: block;
+        }
+
+        /* 카테고리 목록 */
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--gray-50);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            transition: all var(--transition-fast);
+        }
+
+        .category-item:hover {
+            border-color: var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .category-color-indicator {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .category-keywords-count {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .category-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-container);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .category-action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .category-action-btn.delete:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: var(--danger-light);
+        }
+
+        .category-action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .category-action-btn:disabled:hover {
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+            background: var(--bg-container);
+        }
+
+        /* 카테고리 편집 폼 */
+        .category-edit-form {
+            background: var(--bg-container);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="color"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="color"]:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            min-height: 100px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-hint {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .form-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .form-btn.cancel {
+            background: var(--gray-200);
+            color: var(--text-secondary);
+        }
+
+        .form-btn.cancel:hover {
+            background: var(--gray-300);
+        }
+
+        .form-btn.save {
+            background: var(--primary);
+            color: white;
+        }
+
+        .form-btn.save:hover {
+            background: var(--primary-dark);
+        }
+
+        .add-category-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gray-50);
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all var(--transition-fast);
+        }
+
+        .add-category-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--bg-container);
+        }
+
+        /* 토글 스위치 */
+        .toggle-switch-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: var(--gray-50);
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .toggle-switch-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray-300);
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: var(--primary);
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(22px);
+        }
+
+        /* 슬라이더 */
+        .slider-group {
+            margin-bottom: 24px;
+        }
+
+        .slider-group label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .slider {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--gray-200);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-fast);
+        }
+
+        .slider::-moz-range-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .slider-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 100px;
+            text-align: right;
+        }
+
+        /* 키워드 미리보기 */
+        .keywords-preview {
+            margin-top: 24px;
+        }
+
+        .keywords-preview h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .preview-category {
+            margin-bottom: 20px;
+        }
+
+        .preview-category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .preview-category-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .preview-category-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .preview-category-count {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .preview-keywords {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            padding-left: 22px;
+        }
+
         /* 반응형 */
         @media (max-width: 640px) {
             .data-management {
@@ -2785,12 +3293,17 @@
         <header role="banner">
             <div class="header-top">
                 <h1 id="appTitle" itemprop="name">할 일 관리</h1>
-                <button class="theme-toggle ripple-container" id="themeToggle" aria-label="다크 모드로 전환 (Alt+D)" aria-pressed="false">
-                    <span class="theme-toggle-label" id="themeLabel">다크</span>
-                    <div class="theme-toggle-track">
-                        <div class="theme-toggle-thumb" id="themeIcon">🌙</div>
-                    </div>
-                </button>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <button class="theme-toggle ripple-container" id="settingsBtn" aria-label="설정 열기" title="설정" style="padding: 8px 14px;">
+                        <span style="font-size: 1.1rem;">⚙️</span>
+                    </button>
+                    <button class="theme-toggle ripple-container" id="themeToggle" aria-label="다크 모드로 전환 (Alt+D)" aria-pressed="false">
+                        <span class="theme-toggle-label" id="themeLabel">다크</span>
+                        <div class="theme-toggle-track">
+                            <div class="theme-toggle-thumb" id="themeIcon">🌙</div>
+                        </div>
+                    </button>
+                </div>
             </div>
             <div class="progress-area">
                 <div class="progress-bar" id="progressBar"></div>
@@ -3040,6 +3553,64 @@
         </div>
     </div>
 
+    <!-- 설정 모달 -->
+    <div class="settings-modal" id="settingsModal" role="dialog" aria-labelledby="settingsModalTitle" aria-modal="true">
+        <div class="settings-modal-content">
+            <div class="settings-modal-header">
+                <h2 class="settings-modal-title" id="settingsModalTitle">
+                    <span>⚙️</span> 설정
+                </h2>
+                <button class="settings-close" id="settingsClose" aria-label="설정 닫기">✕</button>
+            </div>
+            <div class="settings-tabs">
+                <button class="settings-tab active" data-tab="categories">카테고리 관리</button>
+                <button class="settings-tab" data-tab="autoclassify">자동 분류 설정</button>
+            </div>
+            <div class="settings-body">
+                <!-- 카테고리 관리 탭 -->
+                <div class="settings-panel active" id="categoriesPanel">
+                    <div id="categoryEditForm"></div>
+                    <div class="category-list" id="categoryList"></div>
+                    <button class="add-category-btn" id="addCategoryBtn">
+                        <span>➕</span> 새 카테고리 추가
+                    </button>
+                </div>
+
+                <!-- 자동 분류 설정 탭 -->
+                <div class="settings-panel" id="autoclassifyPanel">
+                    <div class="toggle-switch-group">
+                        <span class="toggle-switch-label">자동 분류 활성화</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoClassifyEnabled" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-switch-group">
+                        <span class="toggle-switch-label">카테고리 제안 표시</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="showSuggestions" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="slider-group">
+                        <label for="confidenceThreshold">신뢰도 기준</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="5" value="1" class="slider" id="confidenceThreshold" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+                            <span class="slider-value" id="thresholdValue">1개 이상</span>
+                        </div>
+                    </div>
+
+                    <div class="keywords-preview">
+                        <h4>현재 키워드 목록</h4>
+                        <div id="keywordsPreviewList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 실행 취소 버튼 -->
     <button class="undo-btn" id="undoBtn" aria-label="실행 취소 (Alt+Z)" disabled>
         ↩️
@@ -3078,6 +3649,8 @@
         const STORAGE_KEY = 'todos';
         const THEME_KEY = 'theme';
         const SORT_KEY = 'sortOption';
+        const CATEGORIES_CONFIG_KEY = 'categoriesConfig';
+        const AUTO_CLASSIFY_SETTINGS_KEY = 'autoClassifySettings';
         const DEBOUNCE_DELAY = 300; // 디바운스 지연 시간 (ms)
         const MAX_UNDO_STACK = 20; // 최대 되돌리기 스택 크기
         const TOAST_DURATION = 4000; // 토스트 표시 시간 (ms)
@@ -3208,6 +3781,25 @@
 
         // 가져오기 임시 데이터
         let pendingImportData = null;
+
+        // 설정 모달 요소
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsModal = document.getElementById('settingsModal');
+        const settingsClose = document.getElementById('settingsClose');
+        const settingsTabs = document.querySelectorAll('.settings-tab');
+        const categoriesPanel = document.getElementById('categoriesPanel');
+        const autoclassifyPanel = document.getElementById('autoclassifyPanel');
+        const categoryList = document.getElementById('categoryList');
+        const categoryEditForm = document.getElementById('categoryEditForm');
+        const addCategoryBtn = document.getElementById('addCategoryBtn');
+        const autoClassifyEnabled = document.getElementById('autoClassifyEnabled');
+        const showSuggestions = document.getElementById('showSuggestions');
+        const confidenceThreshold = document.getElementById('confidenceThreshold');
+        const thresholdValue = document.getElementById('thresholdValue');
+        const keywordsPreviewList = document.getElementById('keywordsPreviewList');
+
+        // 카테고리 편집 상태
+        let editingCategoryId = null;
 
         // ------------------------------------------------------------
         // 유틸리티 함수
@@ -3912,6 +4504,49 @@
             return matrix[str2.length][str1.length];
         }
 
+        /**
+         * 키워드 기반 자동 카테고리 감지
+         * @param {string} text - 할 일 텍스트
+         * @returns {string|null} - 감지된 카테고리 또는 null
+         */
+        function detectCategoryFromText(text) {
+            if (!text || typeof text !== 'string') return null;
+
+            const config = loadCategoriesConfig();
+            const settings = loadAutoClassifySettings();
+
+            if (!settings.enabled) return null;
+
+            const lowerText = text.toLowerCase();
+
+            // 각 카테고리별로 키워드 매칭 점수 계산
+            const scores = {};
+
+            for (const category of config.categories) {
+                scores[category.name] = 0;
+
+                for (const keyword of category.keywords) {
+                    if (lowerText.includes(keyword.toLowerCase())) {
+                        scores[category.name] += 1;
+                    }
+                }
+            }
+
+            // 가장 높은 점수를 가진 카테고리 찾기
+            let maxScore = 0;
+            let detectedCategory = null;
+
+            for (const [categoryName, score] of Object.entries(scores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    detectedCategory = categoryName;
+                }
+            }
+
+            // 신뢰도 임계값 이상이어야 함
+            return maxScore >= settings.confidenceThreshold ? detectedCategory : null;
+        }
+
         // ------------------------------------------------------------
         // 응원 메시지 관련 함수
         // ------------------------------------------------------------
@@ -4586,6 +5221,10 @@
             currentTheme = theme;
             document.documentElement.setAttribute('data-theme', theme);
 
+            // 카테고리 CSS 변수 업데이트
+            const config = loadCategoriesConfig();
+            updateCategoryCSSVariables(config);
+
             // 토글 버튼 UI 업데이트
             if (theme === 'dark') {
                 themeLabel.textContent = '라이트';
@@ -4630,6 +5269,621 @@
         }
 
         // ------------------------------------------------------------
+        // 카테고리 설정 관리
+        // ------------------------------------------------------------
+        function getDefaultCategoriesConfig() {
+            return {
+                categories: [
+                    {
+                        id: 'work',
+                        name: '업무',
+                        color: '#3b82f6',
+                        colorBg: '#dbeafe',
+                        keywords: ['회의', '미팅', '보고서', '발표', '프로젝트', '업무', '직장', '사무실', '상사', '동료', '클라이언트', '고객', '계약', '제안서', '기획', '개발', '테스트', '배포', '릴리즈', '마감', '납기', '일정', '스케줄', '컨퍼런스', '세미나'],
+                        isDefault: true,
+                        order: 1
+                    },
+                    {
+                        id: 'personal',
+                        name: '개인',
+                        color: '#10b981',
+                        colorBg: '#d1fae5',
+                        keywords: ['운동', '헬스', '러닝', '조깅', '요가', '필라테스', '수영', '등산', '산책', '쇼핑', '장보기', '마트', '청소', '빨래', '정리', '정돈', '요리', '음식', '병원', '약국', '치과', '검진', '건강', '다이어트', '취미', '독서', '영화', '드라마', '게임', '여행'],
+                        isDefault: true,
+                        order: 2
+                    },
+                    {
+                        id: 'study',
+                        name: '공부',
+                        color: '#8b5cf6',
+                        colorBg: '#ede9fe',
+                        keywords: ['공부', '학습', '강의', '수업', '교육', '강좌', '튜토리얼', '책', '독서', '도서', '리뷰', '정리', '노트', '필기', '암기', '복습', '예습', '숙제', '과제', '시험', '테스트', '자격증', '시험', '코딩', '프로그래밍', '알고리즘', '자료구조', '언어'],
+                        isDefault: true,
+                        order: 3
+                    }
+                ],
+                version: 1
+            };
+        }
+
+        function getDefaultAutoClassifySettings() {
+            return {
+                enabled: true,
+                showSuggestions: true,
+                confidenceThreshold: 1,
+                version: 1
+            };
+        }
+
+        function loadCategoriesConfig() {
+            const stored = localStorage.getItem(CATEGORIES_CONFIG_KEY);
+            if (!stored) {
+                const defaultConfig = getDefaultCategoriesConfig();
+                saveCategoriesConfig(defaultConfig);
+                return defaultConfig;
+            }
+            try {
+                return JSON.parse(stored);
+            } catch (error) {
+                console.error('카테고리 설정 파싱 오류:', error);
+                const defaultConfig = getDefaultCategoriesConfig();
+                saveCategoriesConfig(defaultConfig);
+                return defaultConfig;
+            }
+        }
+
+        function saveCategoriesConfig(config) {
+            localStorage.setItem(CATEGORIES_CONFIG_KEY, JSON.stringify(config));
+            updateCategoryCSSVariables(config);
+        }
+
+        function loadAutoClassifySettings() {
+            const stored = localStorage.getItem(AUTO_CLASSIFY_SETTINGS_KEY);
+            if (!stored) {
+                const defaultSettings = getDefaultAutoClassifySettings();
+                saveAutoClassifySettings(defaultSettings);
+                return defaultSettings;
+            }
+            try {
+                return JSON.parse(stored);
+            } catch (error) {
+                console.error('자동 분류 설정 파싱 오류:', error);
+                const defaultSettings = getDefaultAutoClassifySettings();
+                saveAutoClassifySettings(defaultSettings);
+                return defaultSettings;
+            }
+        }
+
+        function saveAutoClassifySettings(settings) {
+            localStorage.setItem(AUTO_CLASSIFY_SETTINGS_KEY, JSON.stringify(settings));
+        }
+
+        // ------------------------------------------------------------
+        // 카테고리 마이그레이션
+        // ------------------------------------------------------------
+        function migrateCategories() {
+            const config = loadCategoriesConfig();
+            const validCategoryNames = config.categories.map(c => c.name);
+
+            // 유효하지 않은 카테고리를 가진 할 일 수정
+            let todos = loadTodos();
+            let needsSave = false;
+
+            todos = todos.map(todo => {
+                if (!validCategoryNames.includes(todo.category)) {
+                    needsSave = true;
+                    // 첫 번째 기본 카테고리로 이동
+                    const defaultCategory = config.categories.find(c => c.isDefault);
+                    return { ...todo, category: defaultCategory ? defaultCategory.name : config.categories[0].name };
+                }
+                return todo;
+            });
+
+            if (needsSave) {
+                saveTodos(todos);
+            }
+        }
+
+        function renameCategoryInTodos(oldName, newName) {
+            let todos = loadTodos();
+            todos = todos.map(todo => {
+                if (todo.category === oldName) {
+                    return { ...todo, category: newName };
+                }
+                return todo;
+            });
+            saveTodos(todos);
+        }
+
+        function deleteCategoryFromTodos(categoryName, fallbackName) {
+            let todos = loadTodos();
+            todos = todos.map(todo => {
+                if (todo.category === categoryName) {
+                    return { ...todo, category: fallbackName };
+                }
+                return todo;
+            });
+            saveTodos(todos);
+        }
+
+        // ------------------------------------------------------------
+        // CSS 변수 동적 업데이트
+        // ------------------------------------------------------------
+        function updateCategoryCSSVariables(config) {
+            const root = document.documentElement;
+            const isDark = root.getAttribute('data-theme') === 'dark';
+
+            config.categories.forEach(cat => {
+                const varName = `--category-${cat.id}`;
+                const varNameBg = `--category-${cat.id}-bg`;
+
+                if (isDark) {
+                    // 다크 모드: 색상을 밝게 조정
+                    root.style.setProperty(varName, lightenColor(cat.color, 20));
+                    root.style.setProperty(varNameBg, darkenColor(cat.color, 60));
+                } else {
+                    // 라이트 모드
+                    root.style.setProperty(varName, cat.color);
+                    root.style.setProperty(varNameBg, cat.colorBg);
+                }
+            });
+        }
+
+        // ------------------------------------------------------------
+        // 색상 유틸리티 함수
+        // ------------------------------------------------------------
+        function lightenColor(color, percent) {
+            const num = parseInt(color.replace('#', ''), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = Math.min(255, (num >> 16) + amt);
+            const G = Math.min(255, ((num >> 8) & 0x00FF) + amt);
+            const B = Math.min(255, (num & 0x0000FF) + amt);
+            return '#' + (
+                0x1000000 +
+                R * 0x10000 +
+                G * 0x100 +
+                B
+            ).toString(16).slice(1);
+        }
+
+        function darkenColor(color, percent) {
+            const num = parseInt(color.replace('#', ''), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = Math.max(0, (num >> 16) - amt);
+            const G = Math.max(0, ((num >> 8) & 0x00FF) - amt);
+            const B = Math.max(0, (num & 0x0000FF) - amt);
+            return '#' + (
+                0x1000000 +
+                R * 0x10000 +
+                G * 0x100 +
+                B
+            ).toString(16).slice(1);
+        }
+
+        function generateCategoryId(name) {
+            // 한글을 영문으로 변환하는 간단한 매핑
+            const korToEng = {
+                '업무': 'work',
+                '개인': 'personal',
+                '공부': 'study'
+            };
+
+            if (korToEng[name]) return korToEng[name];
+
+            // 그 외의 경우 소문자로 변환하고 공백을 하이픈으로
+            return name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        }
+
+        function sanitizeInput(str, maxLength = 100) {
+            if (!str) return '';
+            return str.trim().slice(0, maxLength);
+        }
+
+        // ------------------------------------------------------------
+        // UI 동적 업데이트
+        // ------------------------------------------------------------
+        function updateCategorySelects() {
+            const config = loadCategoriesConfig();
+            const selects = document.querySelectorAll('#categorySelect, .edit-category');
+
+            selects.forEach(select => {
+                const currentValue = select.value;
+                select.innerHTML = '';
+
+                config.categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.name;
+                    option.textContent = cat.name;
+                    select.appendChild(option);
+                });
+
+                // 이전 값이 여전히 유효하면 복원
+                if (config.categories.find(c => c.name === currentValue)) {
+                    select.value = currentValue;
+                } else {
+                    select.value = config.categories[0].name;
+                }
+            });
+        }
+
+        function updateFilterTabs() {
+            const config = loadCategoriesConfig();
+            const filterTabs = document.getElementById('filterTabs');
+            if (!filterTabs) return;
+
+            const currentFilter = currentFilter || '전체';
+            filterTabs.innerHTML = '';
+
+            // "전체" 탭
+            const allTab = document.createElement('button');
+            allTab.type = 'button';
+            allTab.className = currentFilter === '전체' ? 'active' : '';
+            allTab.setAttribute('data-filter', '전체');
+            allTab.setAttribute('role', 'tab');
+            allTab.setAttribute('aria-selected', currentFilter === '전체' ? 'true' : 'false');
+            allTab.setAttribute('aria-controls', 'todoList');
+            allTab.innerHTML = `전체<span class="count-badge" id="countAll" aria-label="개수">0</span>`;
+            filterTabs.appendChild(allTab);
+
+            // 카테고리 탭들
+            config.categories.forEach(cat => {
+                const tab = document.createElement('button');
+                tab.type = 'button';
+                tab.className = currentFilter === cat.name ? 'active' : '';
+                tab.setAttribute('data-filter', cat.name);
+                tab.setAttribute('role', 'tab');
+                tab.setAttribute('aria-selected', currentFilter === cat.name ? 'true' : 'false');
+                tab.setAttribute('aria-controls', 'todoList');
+                tab.innerHTML = `${cat.name}<span class="count-badge" id="count${cat.id.charAt(0).toUpperCase() + cat.id.slice(1)}" aria-label="개수">0</span>`;
+                filterTabs.appendChild(tab);
+            });
+        }
+
+        // ------------------------------------------------------------
+        // 카테고리 관리 UI 함수
+        // ------------------------------------------------------------
+        function renderCategoryList() {
+            const config = loadCategoriesConfig();
+            categoryList.innerHTML = '';
+
+            config.categories.forEach(cat => {
+                const item = document.createElement('div');
+                item.className = 'category-item';
+                item.innerHTML = `
+                    <div class="category-color-indicator" style="background: ${cat.color};"></div>
+                    <div class="category-info">
+                        <div class="category-name">${cat.name}</div>
+                        <div class="category-keywords-count">${cat.keywords.length}개 키워드</div>
+                    </div>
+                    <div class="category-actions">
+                        <button class="category-action-btn edit" data-id="${cat.id}" aria-label="편집">✏️</button>
+                        <button class="category-action-btn delete" data-id="${cat.id}" aria-label="삭제" ${cat.isDefault ? 'disabled' : ''}>🗑️</button>
+                    </div>
+                `;
+                categoryList.appendChild(item);
+            });
+
+            // 이벤트 리스너 등록
+            categoryList.querySelectorAll('.edit').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const catId = e.target.dataset.id;
+                    showEditCategoryForm(catId);
+                });
+            });
+
+            categoryList.querySelectorAll('.delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const catId = e.target.dataset.id;
+                    deleteCategory(catId);
+                });
+            });
+        }
+
+        function showAddCategoryForm() {
+            editingCategoryId = null;
+            categoryEditForm.innerHTML = `
+                <div class="category-edit-form">
+                    <div class="form-group">
+                        <label for="catName">카테고리 이름</label>
+                        <input type="text" id="catName" placeholder="예: 취미" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="catColor">메인 색상</label>
+                        <input type="color" id="catColor" value="#3b82f6">
+                    </div>
+                    <div class="form-group">
+                        <label for="catKeywords">키워드 (쉼표로 구분)</label>
+                        <textarea id="catKeywords" placeholder="음악, 영화, 게임, 독서..."></textarea>
+                        <div class="form-hint">할 일 텍스트에서 이 키워드들을 찾아 자동으로 카테고리를 분류합니다.</div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="form-btn cancel" id="catCancel">취소</button>
+                        <button class="form-btn save" id="catSave">저장</button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('catCancel').addEventListener('click', hideEditForm);
+            document.getElementById('catSave').addEventListener('click', saveNewCategory);
+        }
+
+        function showEditCategoryForm(categoryId) {
+            const config = loadCategoriesConfig();
+            const cat = config.categories.find(c => c.id === categoryId);
+            if (!cat) return;
+
+            editingCategoryId = categoryId;
+            categoryEditForm.innerHTML = `
+                <div class="category-edit-form">
+                    <div class="form-group">
+                        <label for="catName">카테고리 이름</label>
+                        <input type="text" id="catName" value="${cat.name}" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="catColor">메인 색상</label>
+                        <input type="color" id="catColor" value="${cat.color}">
+                    </div>
+                    <div class="form-group">
+                        <label for="catKeywords">키워드 (쉼표로 구분)</label>
+                        <textarea id="catKeywords">${cat.keywords.join(', ')}</textarea>
+                        <div class="form-hint">할 일 텍스트에서 이 키워드들을 찾아 자동으로 카테고리를 분류합니다.</div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="form-btn cancel" id="catCancel">취소</button>
+                        <button class="form-btn save" id="catSave">저장</button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('catCancel').addEventListener('click', hideEditForm);
+            document.getElementById('catSave').addEventListener('click', saveEditedCategory);
+
+            // 폼으로 스크롤
+            categoryEditForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function hideEditForm() {
+            categoryEditForm.innerHTML = '';
+            editingCategoryId = null;
+        }
+
+        function saveNewCategory() {
+            const name = sanitizeInput(document.getElementById('catName').value, 20);
+            const color = document.getElementById('catColor').value;
+            const keywordsText = document.getElementById('catKeywords').value;
+
+            if (!name) {
+                showToast('error', '오류', '카테고리 이름을 입력하세요.');
+                return;
+            }
+
+            const config = loadCategoriesConfig();
+
+            // 중복 이름 검사
+            if (config.categories.find(c => c.name === name)) {
+                showToast('error', '오류', '이미 존재하는 카테고리 이름입니다.');
+                return;
+            }
+
+            // 키워드 파싱
+            const keywords = keywordsText
+                .split(',')
+                .map(k => k.trim())
+                .filter(k => k.length > 0);
+
+            if (keywords.length === 0) {
+                showToast('error', '오류', '최소 1개 이상의 키워드를 입력하세요.');
+                return;
+            }
+
+            // 배경 색상 계산
+            const colorBg = lightenColor(color, 40);
+
+            // 새 카테고리 추가
+            const newCategory = {
+                id: generateCategoryId(name),
+                name: name,
+                color: color,
+                colorBg: colorBg,
+                keywords: keywords,
+                isDefault: false,
+                order: config.categories.length + 1
+            };
+
+            config.categories.push(newCategory);
+            saveCategoriesConfig(config);
+
+            // UI 업데이트
+            updateCategorySelects();
+            updateFilterTabs();
+            renderCategoryList();
+            hideEditForm();
+
+            showToast('success', '성공', `"${name}" 카테고리가 추가되었습니다.`);
+        }
+
+        function saveEditedCategory() {
+            const name = sanitizeInput(document.getElementById('catName').value, 20);
+            const color = document.getElementById('catColor').value;
+            const keywordsText = document.getElementById('catKeywords').value;
+
+            if (!name) {
+                showToast('error', '오류', '카테고리 이름을 입력하세요.');
+                return;
+            }
+
+            const config = loadCategoriesConfig();
+            const catIndex = config.categories.findIndex(c => c.id === editingCategoryId);
+            if (catIndex === -1) return;
+
+            const oldName = config.categories[catIndex].name;
+
+            // 다른 카테고리와 이름 중복 검사
+            const duplicate = config.categories.find(c => c.id !== editingCategoryId && c.name === name);
+            if (duplicate) {
+                showToast('error', '오류', '이미 존재하는 카테고리 이름입니다.');
+                return;
+            }
+
+            // 키워드 파싱
+            const keywords = keywordsText
+                .split(',')
+                .map(k => k.trim())
+                .filter(k => k.length > 0);
+
+            if (keywords.length === 0) {
+                showToast('error', '오류', '최소 1개 이상의 키워드를 입력하세요.');
+                return;
+            }
+
+            // 배경 색상 계산
+            const colorBg = lightenColor(color, 40);
+
+            // 카테고리 업데이트
+            config.categories[catIndex] = {
+                ...config.categories[catIndex],
+                name: name,
+                color: color,
+                colorBg: colorBg,
+                keywords: keywords
+            };
+
+            saveCategoriesConfig(config);
+
+            // 이름이 변경되었으면 할 일 업데이트
+            if (oldName !== name) {
+                renameCategoryInTodos(oldName, name);
+            }
+
+            // UI 업데이트
+            updateCategorySelects();
+            updateFilterTabs();
+            renderCategoryList();
+            renderTodos();
+            hideEditForm();
+
+            showToast('success', '성공', `"${name}" 카테고리가 수정되었습니다.`);
+        }
+
+        function deleteCategory(categoryId) {
+            const config = loadCategoriesConfig();
+            const cat = config.categories.find(c => c.id === categoryId);
+
+            if (!cat) return;
+            if (cat.isDefault) {
+                showToast('error', '오류', '기본 카테고리는 삭제할 수 없습니다.');
+                return;
+            }
+
+            if (!confirm(`"${cat.name}" 카테고리를 삭제하시겠습니까?\n이 카테고리에 속한 할 일들은 첫 번째 카테고리로 이동됩니다.`)) {
+                return;
+            }
+
+            // 삭제
+            config.categories = config.categories.filter(c => c.id !== categoryId);
+            saveCategoriesConfig(config);
+
+            // 할 일 이동
+            const fallbackCategory = config.categories.find(c => c.isDefault) || config.categories[0];
+            deleteCategoryFromTodos(cat.name, fallbackCategory.name);
+
+            // UI 업데이트
+            updateCategorySelects();
+            updateFilterTabs();
+            renderCategoryList();
+            renderTodos();
+
+            showToast('success', '성공', `"${cat.name}" 카테고리가 삭제되었습니다.`);
+        }
+
+        // ------------------------------------------------------------
+        // 자동 분류 설정 UI 함수
+        // ------------------------------------------------------------
+        function renderAutoClassifySettings() {
+            const settings = loadAutoClassifySettings();
+
+            autoClassifyEnabled.checked = settings.enabled;
+            showSuggestions.checked = settings.showSuggestions;
+            confidenceThreshold.value = settings.confidenceThreshold;
+            updateThresholdLabel(settings.confidenceThreshold);
+
+            renderKeywordsPreview();
+        }
+
+        function updateThresholdLabel(value) {
+            thresholdValue.textContent = `${value}개 이상`;
+        }
+
+        function saveAutoClassifySettingsFromUI() {
+            const settings = {
+                enabled: autoClassifyEnabled.checked,
+                showSuggestions: showSuggestions.checked,
+                confidenceThreshold: parseInt(confidenceThreshold.value),
+                version: 1
+            };
+
+            saveAutoClassifySettings(settings);
+        }
+
+        function renderKeywordsPreview() {
+            const config = loadCategoriesConfig();
+            keywordsPreviewList.innerHTML = '';
+
+            config.categories.forEach(cat => {
+                const preview = document.createElement('div');
+                preview.className = 'preview-category';
+
+                const keywordsText = cat.keywords.slice(0, 10).join(', ') + (cat.keywords.length > 10 ? '...' : '');
+
+                preview.innerHTML = `
+                    <div class="preview-category-header">
+                        <div class="preview-category-dot" style="background: ${cat.color};"></div>
+                        <span class="preview-category-name">${cat.name}</span>
+                        <span class="preview-category-count">(${cat.keywords.length}개)</span>
+                    </div>
+                    <div class="preview-keywords">${keywordsText}</div>
+                `;
+
+                keywordsPreviewList.appendChild(preview);
+            });
+        }
+
+        // ------------------------------------------------------------
+        // 설정 모달 제어
+        // ------------------------------------------------------------
+        function showSettingsModal() {
+            settingsModal.classList.add('visible');
+            renderCategoryList();
+            renderAutoClassifySettings();
+        }
+
+        function hideSettingsModal() {
+            settingsModal.classList.remove('visible');
+            hideEditForm();
+        }
+
+        function switchSettingsTab(tabName) {
+            // 탭 활성화
+            settingsTabs.forEach(tab => {
+                if (tab.dataset.tab === tabName) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // 패널 활성화
+            if (tabName === 'categories') {
+                categoriesPanel.classList.add('active');
+                autoclassifyPanel.classList.remove('active');
+            } else if (tabName === 'autoclassify') {
+                categoriesPanel.classList.remove('active');
+                autoclassifyPanel.classList.add('active');
+                renderKeywordsPreview();
+            }
+        }
+
+        // ------------------------------------------------------------
         // 할 일 객체 생성
         // ------------------------------------------------------------
         function createTodo(text, category) {
@@ -4649,8 +5903,11 @@
             try {
                 if (!text || text.trim() === '') return null;
 
-                const validCategories = ['업무', '개인', '공부'];
-                if (!validCategories.includes(category)) category = '개인';
+                const config = loadCategoriesConfig();
+                const validCategories = config.categories.map(c => c.name);
+                if (!validCategories.includes(category)) {
+                    category = config.categories[0].name; // 첫 번째 카테고리 사용
+                }
 
                 // 중복 검사
                 const duplicate = findDuplicateTodo(text);
@@ -5035,15 +6292,54 @@
         // ------------------------------------------------------------
 
         // 폼 제출
+        // 할 일 입력 시 자동 카테고리 감지
+        const autoDetectCategory = throttle(() => {
+            const text = todoInput.value;
+            if (!text.trim()) return;
+
+            const detectedCategory = detectCategoryFromText(text);
+            if (detectedCategory && categorySelect.value !== detectedCategory) {
+                categorySelect.value = detectedCategory;
+                // 카테고리 선택 요소에 하이라이트 효과
+                categorySelect.style.transition = 'box-shadow 0.3s ease';
+                categorySelect.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.3)';
+                setTimeout(() => {
+                    categorySelect.style.boxShadow = '';
+                }, 600);
+            }
+        }, 500);
+
+        todoInput.addEventListener('input', autoDetectCategory);
+
         todoForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
             const text = todoInput.value;
-            const category = categorySelect.value;
+            let category = categorySelect.value;
 
             if (!text.trim()) {
                 todoInput.focus();
                 return;
+            }
+
+            // 자동 감지 카테고리와 현재 선택이 다른지 확인
+            const detectedCategory = detectCategoryFromText(text);
+            const autoSettings = loadAutoClassifySettings();
+
+            if (detectedCategory && detectedCategory !== category) {
+                if (autoSettings.showSuggestions) {
+                    // 제안 다이얼로그 표시
+                    const message = `"${text.trim()}"은(는) "${detectedCategory}" 카테고리로 감지되었습니다.\n\n현재 선택: "${category}"\n권장 카테고리: "${detectedCategory}"\n\n권장 카테고리로 변경하시겠습니까?`;
+
+                    if (confirm(message)) {
+                        category = detectedCategory;
+                        categorySelect.value = detectedCategory;
+                    }
+                } else {
+                    // 자동으로 변경
+                    category = detectedCategory;
+                    categorySelect.value = detectedCategory;
+                }
             }
 
             if (addTodo(text, category)) {
@@ -5175,6 +6471,35 @@
             }
         });
 
+        // 설정 버튼 이벤트
+        settingsBtn.addEventListener('click', showSettingsModal);
+        settingsClose.addEventListener('click', hideSettingsModal);
+
+        // 설정 모달 외부 클릭 시 닫기
+        settingsModal.addEventListener('click', (e) => {
+            if (e.target === settingsModal) {
+                hideSettingsModal();
+            }
+        });
+
+        // 설정 탭 전환
+        settingsTabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                switchSettingsTab(e.target.dataset.tab);
+            });
+        });
+
+        // 카테고리 추가 버튼
+        addCategoryBtn.addEventListener('click', showAddCategoryForm);
+
+        // 자동 분류 설정 이벤트
+        autoClassifyEnabled.addEventListener('change', saveAutoClassifySettingsFromUI);
+        showSuggestions.addEventListener('change', saveAutoClassifySettingsFromUI);
+        confidenceThreshold.addEventListener('input', (e) => {
+            updateThresholdLabel(e.target.value);
+            saveAutoClassifySettingsFromUI();
+        });
+
         // 전역 키보드 단축키
         document.addEventListener('keydown', (e) => {
             // Escape: 모달 닫기
@@ -5253,6 +6578,18 @@
         // 정렬 옵션 초기화
         currentSort = loadSortOption();
         sortSelect.value = currentSort;
+
+        // 카테고리 설정 마이그레이션
+        migrateCategories();
+
+        // 카테고리 설정 로드 및 적용
+        const categoriesConfig = loadCategoriesConfig();
+        const autoClassifySettings = loadAutoClassifySettings();
+        updateCategoryCSSVariables(categoriesConfig);
+
+        // 동적 UI 업데이트
+        updateCategorySelects();
+        updateFilterTabs();
 
         // 할 일 데이터 로드 및 렌더링
         todos = loadTodos();

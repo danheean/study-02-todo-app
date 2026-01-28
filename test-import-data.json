@@ -1,0 +1,302 @@
+{
+  "todos": [
+    {
+      "id": 1706000000001,
+      "text": "주간 회의 자료 준비",
+      "category": "업무",
+      "completed": false,
+      "createdAt": "2024-01-23T09:00:00.000Z"
+    },
+    {
+      "id": 1706000000002,
+      "text": "고객사 프레젠테이션",
+      "category": "업무",
+      "completed": true,
+      "createdAt": "2024-01-23T10:30:00.000Z"
+    },
+    {
+      "id": 1706000000003,
+      "text": "분기 실적 보고서 작성",
+      "category": "업무",
+      "completed": false,
+      "createdAt": "2024-01-23T14:00:00.000Z"
+    },
+    {
+      "id": 1706000000004,
+      "text": "팀 빌딩 이벤트 기획",
+      "category": "업무",
+      "completed": false,
+      "createdAt": "2024-01-24T09:00:00.000Z"
+    },
+    {
+      "id": 1706000000005,
+      "text": "신규 프로젝트 킥오프",
+      "category": "업무",
+      "completed": false,
+      "createdAt": "2024-01-24T15:00:00.000Z"
+    },
+    {
+      "id": 1706000000006,
+      "text": "아침 조깅 30분",
+      "category": "개인",
+      "completed": true,
+      "createdAt": "2024-01-23T06:00:00.000Z"
+    },
+    {
+      "id": 1706000000007,
+      "text": "마트에서 장보기",
+      "category": "개인",
+      "completed": true,
+      "createdAt": "2024-01-23T18:00:00.000Z"
+    },
+    {
+      "id": 1706000000008,
+      "text": "거실 정리정돈",
+      "category": "개인",
+      "completed": false,
+      "createdAt": "2024-01-24T10:00:00.000Z"
+    },
+    {
+      "id": 1706000000009,
+      "text": "치과 정기검진 예약",
+      "category": "개인",
+      "completed": false,
+      "createdAt": "2024-01-24T11:00:00.000Z"
+    },
+    {
+      "id": 1706000000010,
+      "text": "부모님께 전화드리기",
+      "category": "개인",
+      "completed": false,
+      "createdAt": "2024-01-24T19:00:00.000Z"
+    },
+    {
+      "id": 1706000000011,
+      "text": "Python 기초 강의 완료",
+      "category": "공부",
+      "completed": true,
+      "createdAt": "2024-01-23T20:00:00.000Z"
+    },
+    {
+      "id": 1706000000012,
+      "text": "알고리즘 문제 5개 풀기",
+      "category": "공부",
+      "completed": false,
+      "createdAt": "2024-01-23T21:00:00.000Z"
+    },
+    {
+      "id": 1706000000013,
+      "text": "영어 회화 스터디",
+      "category": "공부",
+      "completed": false,
+      "createdAt": "2024-01-24T19:00:00.000Z"
+    },
+    {
+      "id": 1706000000014,
+      "text": "프론트엔드 아티클 읽기",
+      "category": "공부",
+      "completed": false,
+      "createdAt": "2024-01-24T22:00:00.000Z"
+    },
+    {
+      "id": 1706000000015,
+      "text": "자격증 시험 문제집 풀기",
+      "category": "공부",
+      "completed": false,
+      "createdAt": "2024-01-25T09:00:00.000Z"
+    },
+    {
+      "id": 1706000000016,
+      "text": "새로운 요리 레시피 시도",
+      "category": "취미",
+      "completed": false,
+      "createdAt": "2024-01-24T17:00:00.000Z"
+    },
+    {
+      "id": 1706000000017,
+      "text": "영화 관람 - 듄 파트2",
+      "category": "취미",
+      "completed": true,
+      "createdAt": "2024-01-23T20:00:00.000Z"
+    },
+    {
+      "id": 1706000000018,
+      "text": "사진 편집 연습",
+      "category": "취미",
+      "completed": false,
+      "createdAt": "2024-01-24T16:00:00.000Z"
+    },
+    {
+      "id": 1706000000019,
+      "text": "기타 연습 1시간",
+      "category": "취미",
+      "completed": false,
+      "createdAt": "2024-01-25T19:00:00.000Z"
+    },
+    {
+      "id": 1706000000020,
+      "text": "독서 - 데미안 읽기",
+      "category": "취미",
+      "completed": false,
+      "createdAt": "2024-01-25T21:00:00.000Z"
+    }
+  ],
+  "categoriesConfig": {
+    "categories": [
+      {
+        "id": "work",
+        "name": "업무",
+        "color": "#3b82f6",
+        "colorBg": "#dbeafe",
+        "keywords": [
+          "회의",
+          "미팅",
+          "보고서",
+          "발표",
+          "프로젝트",
+          "업무",
+          "직장",
+          "사무실",
+          "상사",
+          "동료",
+          "클라이언트",
+          "고객",
+          "계약",
+          "제안서",
+          "기획",
+          "개발",
+          "테스트",
+          "배포",
+          "릴리즈",
+          "마감",
+          "납기",
+          "일정",
+          "스케줄",
+          "컨퍼런스",
+          "세미나"
+        ],
+        "isDefault": true,
+        "order": 1
+      },
+      {
+        "id": "personal",
+        "name": "개인",
+        "color": "#10b981",
+        "colorBg": "#d1fae5",
+        "keywords": [
+          "운동",
+          "헬스",
+          "러닝",
+          "조깅",
+          "요가",
+          "필라테스",
+          "수영",
+          "등산",
+          "산책",
+          "쇼핑",
+          "장보기",
+          "마트",
+          "청소",
+          "빨래",
+          "정리",
+          "정돈",
+          "요리",
+          "음식",
+          "병원",
+          "약국",
+          "치과",
+          "검진",
+          "건강",
+          "다이어트",
+          "취미",
+          "독서",
+          "영화",
+          "드라마",
+          "게임",
+          "여행"
+        ],
+        "isDefault": true,
+        "order": 2
+      },
+      {
+        "id": "study",
+        "name": "공부",
+        "color": "#8b5cf6",
+        "colorBg": "#ede9fe",
+        "keywords": [
+          "공부",
+          "학습",
+          "강의",
+          "수업",
+          "교육",
+          "강좌",
+          "튜토리얼",
+          "책",
+          "독서",
+          "도서",
+          "리뷰",
+          "정리",
+          "노트",
+          "필기",
+          "암기",
+          "복습",
+          "예습",
+          "숙제",
+          "과제",
+          "시험",
+          "테스트",
+          "자격증",
+          "코딩",
+          "프로그래밍",
+          "알고리즘",
+          "자료구조",
+          "언어"
+        ],
+        "isDefault": true,
+        "order": 3
+      },
+      {
+        "id": "hobby",
+        "name": "취미",
+        "color": "#ec4899",
+        "colorBg": "#fce7f3",
+        "keywords": [
+          "음악",
+          "악기",
+          "기타",
+          "피아노",
+          "노래",
+          "영화",
+          "드라마",
+          "넷플릭스",
+          "게임",
+          "독서",
+          "책",
+          "소설",
+          "그림",
+          "미술",
+          "사진",
+          "촬영",
+          "편집",
+          "요리",
+          "베이킹",
+          "DIY",
+          "수공예",
+          "여행",
+          "캠핑",
+          "등산",
+          "낚시"
+        ],
+        "isDefault": false,
+        "order": 4
+      }
+    ],
+    "version": 1
+  },
+  "autoClassifySettings": {
+    "enabled": true,
+    "showSuggestions": true,
+    "confidenceThreshold": 2,
+    "version": 1
+  }
+}
