@@ -14,6 +14,164 @@
             box-sizing: border-box;
         }
 
+        /* ============================================================
+           접근성: 스킵링크
+           ============================================================ */
+        .skip-links {
+            position: absolute;
+            top: -100%;
+            left: 0;
+            z-index: 9999;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 0 0 8px 0;
+            transform: translateY(-100%);
+            transition: transform 0.2s ease;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+            outline: 3px solid #fbbf24;
+            outline-offset: 2px;
+        }
+
+        /* ============================================================
+           접근성: 키보드 포커스 스타일
+           ============================================================ */
+        *:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* ============================================================
+           접근성: 스크린리더 전용
+           ============================================================ */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ============================================================
+           접근성: 키보드 단축키 도움말
+           ============================================================ */
+        .keyboard-help {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .keyboard-help-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-container);
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-fast);
+        }
+
+        .keyboard-help-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .keyboard-help-modal {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: var(--bg-container);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            min-width: 280px;
+            z-index: 1001;
+        }
+
+        .keyboard-help-modal.visible {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .keyboard-help-modal h3 {
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .keyboard-help-modal ul {
+            list-style: none;
+        }
+
+        .keyboard-help-modal li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .keyboard-help-modal kbd {
+            background: var(--gray-100);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        /* ============================================================
+           접근성: 실시간 알림 영역
+           ============================================================ */
+        .live-region {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
         :root {
             /* 기본 색상 */
             --primary: #2563eb;
@@ -445,14 +603,65 @@
         }
 
         /* ============================================================
+           필터 및 정렬 컨테이너
+           ============================================================ */
+        .filter-sort-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border-light);
+            flex-wrap: wrap;
+        }
+
+        /* ============================================================
+           정렬 옵션 스타일
+           ============================================================ */
+        .sort-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sort-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .sort-select {
+            padding: 8px 32px 8px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            cursor: pointer;
+            outline: none;
+            transition: all var(--transition-fast);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        .sort-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        [data-theme="dark"] .sort-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%9ca3af' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        }
+
+        /* ============================================================
            필터 탭 스타일
            ============================================================ */
         .filter-tabs {
             display: flex;
             gap: 8px;
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 2px solid var(--border-light);
             flex-wrap: wrap;
         }
 
@@ -548,6 +757,46 @@
             transform: translateX(4px);
         }
 
+        /* 드래그앤드롭 스타일 */
+        .todo-item.draggable {
+            cursor: grab;
+        }
+
+        .todo-item.draggable:active {
+            cursor: grabbing;
+        }
+
+        .todo-item.dragging {
+            opacity: 0.5;
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+        }
+
+        .todo-item.drag-over {
+            border: 2px dashed var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .drag-handle {
+            display: none;
+            color: var(--text-muted);
+            cursor: grab;
+            padding: 4px;
+            margin-right: 4px;
+            font-size: 1.1rem;
+            user-select: none;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .todo-item.draggable .drag-handle {
+            display: flex;
+            align-items: center;
+        }
+
         .todo-item.completed {
             background: var(--gray-100);
             opacity: 0.7;
@@ -623,6 +872,31 @@
             background: var(--bg-container);
             color: var(--text-primary);
             transition: background var(--transition-theme), color var(--transition-theme);
+        }
+
+        /* 수정 모드 카테고리 선택 */
+        .todo-item .edit-category {
+            padding: 8px 12px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            outline: none;
+            background: var(--bg-container);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background var(--transition-theme), color var(--transition-theme);
+            min-width: 80px;
+        }
+
+        .todo-item .edit-category:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .todo-item .edit-wrapper {
+            display: flex;
+            flex: 1;
+            gap: 8px;
+            align-items: center;
         }
 
         /* 카테고리 태그 */
@@ -952,6 +1226,313 @@
         }
 
         /* ============================================================
+           격언 배너 스타일
+           ============================================================ */
+        .quote-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+            color: white;
+            padding: 16px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-banner::before {
+            content: '"';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 4rem;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .quote-banner::after {
+            content: '"';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 4rem;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .quote-text {
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
+        .quote-author {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .quote-refresh {
+            position: absolute;
+            right: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quote-refresh:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        /* ============================================================
+           중복 경고 토스트 스타일
+           ============================================================ */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--bg-container);
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            max-width: 400px;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid;
+        }
+
+        .toast.warning {
+            border-left-color: #f59e0b;
+        }
+
+        .toast.success {
+            border-left-color: #10b981;
+        }
+
+        .toast.info {
+            border-left-color: #3b82f6;
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .toast-message {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 4px;
+            transition: color var(--transition-fast);
+        }
+
+        .toast-close:hover {
+            color: var(--text-primary);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+
+        .toast.hiding {
+            animation: slideOut 0.3s ease forwards;
+        }
+
+        /* ============================================================
+           응원 메시지 모달 스타일
+           ============================================================ */
+        .encouragement-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .encouragement-modal.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .encouragement-content {
+            background: var(--bg-container);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .encouragement-modal.visible .encouragement-content {
+            transform: scale(1);
+        }
+
+        .encouragement-emoji {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            animation: bounce 0.6s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .encouragement-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .encouragement-message {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .encouragement-stats {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .encouragement-close {
+            background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .encouragement-close:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* ============================================================
+           실행 취소 버튼 스타일
+           ============================================================ */
+        .undo-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-container);
+            border: 2px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-fast);
+            z-index: 999;
+        }
+
+        .undo-btn:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .undo-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .undo-btn .undo-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* ============================================================
            푸터 스타일
            ============================================================ */
         footer {
@@ -993,63 +1574,322 @@
         .stat-item.study strong { color: var(--category-study); }
 
         /* ============================================================
-           반응형 디자인
+           터치 친화적 기본 설정
+           ============================================================ */
+        /* iOS 터치 하이라이트 제거 */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 터치 디바이스에서 hover 효과 비활성화 */
+        @media (hover: none) and (pointer: coarse) {
+            .todo-item:hover {
+                transform: none;
+                box-shadow: var(--shadow-sm);
+            }
+
+            .filter-tabs button:hover:not(.active) {
+                background: transparent;
+            }
+        }
+
+        /* 터치 액션 최적화 */
+        .todo-item,
+        .filter-tabs button,
+        .input-form button,
+        .btn {
+            touch-action: manipulation;
+        }
+
+        /* ============================================================
+           반응형 디자인 - 태블릿 (768px 이하)
+           ============================================================ */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            .container {
+                border-radius: 20px;
+            }
+
+            /* 격언 배너 */
+            .quote-banner {
+                padding: 14px 24px;
+            }
+
+            .quote-banner::before,
+            .quote-banner::after {
+                font-size: 3rem;
+            }
+
+            .quote-text {
+                font-size: 0.95rem;
+            }
+
+            .quote-refresh {
+                right: 50px;
+                width: 36px;
+                height: 36px;
+            }
+
+            /* 대시보드 */
+            .dashboard {
+                padding: 20px 24px;
+            }
+
+            .dashboard-grid {
+                gap: 20px;
+            }
+
+            /* 검색 및 정렬 영역 */
+            .search-sort-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .search-container {
+                width: 100%;
+            }
+
+            .sort-container {
+                width: 100%;
+            }
+
+            .sort-container select {
+                width: 100%;
+            }
+        }
+
+        /* ============================================================
+           반응형 디자인 - 모바일 (640px 이하)
            ============================================================ */
         @media (max-width: 640px) {
             body {
-                padding: 10px;
+                padding: 8px;
             }
 
             .container {
                 border-radius: 16px;
             }
 
+            /* 격언 배너 모바일 */
+            .quote-banner {
+                padding: 12px 16px;
+                padding-right: 50px;
+            }
+
+            .quote-banner::before,
+            .quote-banner::after {
+                display: none;
+            }
+
+            .quote-text {
+                font-size: 0.9rem;
+            }
+
+            .quote-author {
+                font-size: 0.8rem;
+            }
+
+            .quote-refresh {
+                right: 12px;
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+
+            /* 헤더 */
             header {
-                padding: 20px;
-            }
-
-            header h1 {
-                font-size: 1.4rem;
-            }
-
-            main {
-                padding: 20px;
-            }
-
-            .input-form {
-                flex-direction: column;
-            }
-
-            .input-form input[type="text"],
-            .input-form select,
-            .input-form button[type="submit"] {
-                width: 100%;
                 padding: 16px;
             }
 
+            .header-top {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            header h1 {
+                font-size: 1.3rem;
+            }
+
+            .theme-toggle {
+                padding: 6px 10px;
+            }
+
+            .theme-toggle-label {
+                font-size: 0.8rem;
+            }
+
+            /* 대시보드 모바일 */
+            .dashboard {
+                padding: 16px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .overall-progress {
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 16px;
+            }
+
+            .circle-progress {
+                width: 90px;
+                height: 90px;
+            }
+
+            .circle-progress svg {
+                width: 90px;
+                height: 90px;
+            }
+
+            .circle-progress .bg,
+            .circle-progress .progress {
+                stroke-width: 8;
+            }
+
+            .circle-progress .progress {
+                stroke-dasharray: 251;
+                stroke-dashoffset: 251;
+            }
+
+            .circle-progress .percentage .number {
+                font-size: 1.4rem;
+            }
+
+            .overall-label {
+                margin-top: 0;
+            }
+
+            /* 메인 영역 */
+            main {
+                padding: 16px;
+            }
+
+            /* 입력 폼 - 터치 친화적 */
+            .input-form {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .input-form input[type="text"] {
+                width: 100%;
+                padding: 16px;
+                font-size: 16px; /* iOS 확대 방지 */
+                min-height: 52px;
+            }
+
+            .input-form select {
+                width: 100%;
+                padding: 16px;
+                font-size: 16px;
+                min-height: 52px;
+            }
+
+            .input-form button[type="submit"] {
+                width: 100%;
+                padding: 16px;
+                font-size: 1rem;
+                min-height: 52px;
+            }
+
+            /* 검색/정렬 영역 */
+            .search-sort-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .search-container {
+                width: 100%;
+            }
+
+            .search-container input {
+                padding: 14px 40px;
+                font-size: 16px;
+                min-height: 48px;
+            }
+
+            .search-icon {
+                left: 14px;
+            }
+
+            .search-clear {
+                right: 14px;
+                width: 32px;
+                height: 32px;
+            }
+
+            .sort-container {
+                width: 100%;
+            }
+
+            .sort-container select {
+                width: 100%;
+                padding: 14px;
+                font-size: 16px;
+                min-height: 48px;
+            }
+
+            /* 필터 탭 - 터치 친화적 */
             .filter-tabs {
-                justify-content: center;
+                justify-content: stretch;
+                gap: 6px;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+                padding-bottom: 4px;
+            }
+
+            .filter-tabs::-webkit-scrollbar {
+                display: none;
             }
 
             .filter-tabs button {
                 flex: 1;
-                min-width: 70px;
-                padding: 10px 12px;
+                min-width: 72px;
+                padding: 14px 12px;
                 font-size: 0.85rem;
+                min-height: 48px;
+                white-space: nowrap;
             }
 
+            /* 할 일 아이템 - 터치 친화적 */
             .todo-item {
                 flex-wrap: wrap;
-                gap: 10px;
-            }
-
-            .todo-item .todo-text {
-                flex-basis: calc(100% - 40px);
-                order: 1;
+                gap: 12px;
+                padding: 16px;
             }
 
             .todo-item .checkbox-wrapper {
                 order: 0;
+            }
+
+            .todo-item .checkbox-wrapper input[type="checkbox"] {
+                width: 28px;
+                height: 28px;
+                min-width: 44px;
+                min-height: 44px;
+                margin: -8px;
+                padding: 8px;
+            }
+
+            .todo-item .todo-text {
+                flex-basis: calc(100% - 50px);
+                order: 1;
+                font-size: 1rem;
+                line-height: 1.5;
             }
 
             .todo-item .category-tag {
@@ -1060,47 +1900,494 @@
                 order: 3;
                 width: 100%;
                 justify-content: flex-end;
+                gap: 8px;
+            }
+
+            /* 버튼 터치 영역 확대 */
+            .todo-item .btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+                min-height: 44px;
+                min-width: 64px;
+            }
+
+            /* 드래그 핸들 */
+            .drag-handle {
+                min-width: 44px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: -8px;
+                padding: 8px;
+            }
+
+            /* 푸터 */
+            footer {
+                padding: 16px;
             }
 
             .stats {
                 flex-direction: column;
                 align-items: flex-start;
+                gap: 12px;
             }
 
-            .stats-left, .stats-right {
+            .stats-left,
+            .stats-right {
                 width: 100%;
                 justify-content: space-between;
             }
 
-            footer {
-                padding: 16px 20px;
+            .stat-item {
+                font-size: 0.85rem;
+            }
+
+            /* 토스트 모바일 */
+            .toast-container {
+                top: auto;
+                bottom: 20px;
+                left: 16px;
+                right: 16px;
+            }
+
+            .toast {
+                min-width: auto;
+                max-width: none;
+                width: 100%;
+            }
+
+            /* 응원 모달 모바일 */
+            .encouragement-content {
+                margin: 20px;
+                padding: 32px 24px;
+            }
+
+            .encouragement-emoji {
+                font-size: 3rem;
+            }
+
+            .encouragement-title {
+                font-size: 1.3rem;
+            }
+
+            /* 플로팅 버튼 모바일 */
+            .keyboard-help {
+                bottom: 16px;
+                right: 16px;
+            }
+
+            .keyboard-help-btn {
+                width: 52px;
+                height: 52px;
+            }
+
+            .keyboard-help-modal {
+                bottom: 76px;
+                right: 16px;
+                left: 16px;
+                min-width: auto;
+            }
+
+            .undo-btn {
+                bottom: 76px;
+                right: 16px;
+                width: 52px;
+                height: 52px;
+            }
+
+            /* 수정 모드 */
+            .edit-wrapper {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .edit-input {
+                width: 100%;
+                font-size: 16px;
+                min-height: 48px;
+            }
+
+            .edit-category {
+                width: 100%;
+                font-size: 16px;
+                min-height: 48px;
             }
         }
 
-        /* 작은 모바일 (320px~) */
+        /* ============================================================
+           반응형 디자인 - 작은 모바일 (380px 이하)
+           ============================================================ */
         @media (max-width: 380px) {
+            body {
+                padding: 4px;
+            }
+
+            .container {
+                border-radius: 12px;
+            }
+
+            /* 격언 */
+            .quote-banner {
+                padding: 10px 14px;
+                padding-right: 44px;
+            }
+
+            .quote-text {
+                font-size: 0.85rem;
+            }
+
+            .quote-refresh {
+                right: 8px;
+                width: 28px;
+                height: 28px;
+            }
+
+            /* 헤더 */
+            header {
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 1.2rem;
+            }
+
+            /* 대시보드 */
+            .dashboard {
+                padding: 12px;
+            }
+
+            .circle-progress {
+                width: 70px;
+                height: 70px;
+            }
+
+            .circle-progress svg {
+                width: 70px;
+                height: 70px;
+            }
+
+            .circle-progress .progress {
+                stroke-dasharray: 195;
+                stroke-dashoffset: 195;
+            }
+
+            .circle-progress .percentage .number {
+                font-size: 1.1rem;
+            }
+
+            /* 필터 탭 */
             .filter-tabs button {
-                padding: 8px 10px;
+                padding: 12px 10px;
                 font-size: 0.8rem;
+                min-width: 60px;
             }
 
             .filter-tabs .count-badge {
                 display: none;
             }
 
+            /* 할 일 아이템 */
+            .todo-item {
+                padding: 14px;
+            }
+
             .todo-item .btn {
-                padding: 10px 14px;
+                padding: 10px 16px;
+                font-size: 0.85rem;
+            }
+
+            /* 통계 */
+            .stats-left,
+            .stats-right {
+                gap: 12px;
+            }
+
+            .stat-item {
+                font-size: 0.8rem;
+            }
+
+            /* 플로팅 버튼 */
+            .keyboard-help-btn,
+            .undo-btn {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        /* ============================================================
+           반응형 디자인 - 가로 모드 (landscape)
+           ============================================================ */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .dashboard {
+                padding: 12px 24px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: auto 1fr;
+                gap: 24px;
+            }
+
+            .overall-progress {
+                flex-direction: column;
+            }
+
+            .circle-progress {
+                width: 80px;
+                height: 80px;
+            }
+
+            .circle-progress svg {
+                width: 80px;
+                height: 80px;
+            }
+
+            .encouragement-content {
+                padding: 24px;
+            }
+
+            .encouragement-emoji {
+                font-size: 2.5rem;
+                margin-bottom: 8px;
+            }
+        }
+
+        /* ============================================================
+           Safe Area 지원 (노치가 있는 디바이스)
+           ============================================================ */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(8px, env(safe-area-inset-left));
+                padding-right: max(8px, env(safe-area-inset-right));
+                padding-bottom: max(8px, env(safe-area-inset-bottom));
+            }
+
+            .toast-container {
+                bottom: max(20px, env(safe-area-inset-bottom));
+            }
+
+            .keyboard-help,
+            .undo-btn {
+                bottom: max(16px, calc(env(safe-area-inset-bottom) + 16px));
+            }
+        }
+
+        /* ============================================================
+           다크 모드 + 모바일 조합
+           ============================================================ */
+        @media (max-width: 640px) {
+            [data-theme="dark"] .quote-banner {
+                background: linear-gradient(135deg, #1e3a5f 0%, #4c1d95 100%);
+            }
+
+            [data-theme="dark"] .toast {
+                border-left-width: 3px;
+            }
+        }
+
+        /* ============================================================
+           스와이프 제스처 및 터치 피드백
+           ============================================================ */
+        /* 스와이프 가능한 아이템 */
+        .todo-item.swipeable {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .todo-item.swiping {
+            transition: none;
+        }
+
+        /* 스와이프 배경 (삭제 표시) */
+        .swipe-action {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100px;
+            background: linear-gradient(90deg, transparent, var(--danger));
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 20px;
+            color: white;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .todo-item.swiping .swipe-action {
+            opacity: 1;
+        }
+
+        /* 완료 스와이프 배경 */
+        .swipe-action-complete {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 100px;
+            background: linear-gradient(270deg, transparent, var(--category-personal));
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 20px;
+            color: white;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .todo-item.swiping-left .swipe-action-complete {
+            opacity: 1;
+        }
+
+        /* 터치 피드백 - 리플 효과 */
+        .ripple-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple-animation 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        [data-theme="dark"] .ripple {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* 터치 활성화 상태 */
+        .touch-active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        /* 길게 누르기 힌트 */
+        .long-press-hint {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .long-press-hint.visible {
+            opacity: 1;
+        }
+
+        /* 모바일에서 스와이프 힌트 */
+        @media (max-width: 640px) and (hover: none) {
+            .todo-item:first-child::after {
+                content: '← 스와이프하여 삭제';
+                position: absolute;
+                right: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 0.7rem;
+                color: var(--text-muted);
+                opacity: 0;
+                animation: swipe-hint 3s ease-in-out 2s;
+            }
+
+            @keyframes swipe-hint {
+                0%, 100% { opacity: 0; }
+                20%, 80% { opacity: 1; }
+            }
+        }
+
+        /* 풀-투-리프레시 스타일 */
+        .pull-indicator {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100%);
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 0 0 20px 20px;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+            z-index: 9999;
+        }
+
+        .pull-indicator.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ============================================================
+           프린트 스타일
+           ============================================================ */
+        @media print {
+            .quote-banner,
+            .keyboard-help,
+            .undo-btn,
+            .toast-container,
+            .encouragement-modal,
+            .theme-toggle,
+            .search-container,
+            .sort-container {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <!-- 스킵링크: 키보드 사용자를 위한 빠른 탐색 -->
+    <nav class="skip-links" aria-label="빠른 탐색">
+        <a href="#todoInput" class="skip-link">할 일 입력으로 건너뛰기</a>
+        <a href="#todoList" class="skip-link">할 일 목록으로 건너뛰기</a>
+    </nav>
+
+    <!-- 스크린리더 실시간 알림 영역 -->
+    <div id="liveRegion" class="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="container" role="application" aria-label="할 일 관리 앱">
+        <!-- 격언 배너 -->
+        <div class="quote-banner" id="quoteBanner" role="complementary" aria-label="오늘의 명언">
+            <p class="quote-text" id="quoteText">시작이 반이다.</p>
+            <p class="quote-author" id="quoteAuthor">- 아리스토텔레스</p>
+            <button class="quote-refresh" id="quoteRefresh" aria-label="다른 명언 보기" title="다른 명언">🔄</button>
+        </div>
+
         <!-- 헤더: 앱 제목 및 진행률 -->
-        <header>
+        <header role="banner">
             <div class="header-top">
-                <h1>할 일 관리</h1>
-                <button class="theme-toggle" id="themeToggle" aria-label="테마 변경">
+                <h1 id="appTitle">할 일 관리</h1>
+                <button class="theme-toggle ripple-container" id="themeToggle" aria-label="다크 모드로 전환 (Alt+D)" aria-pressed="false">
                     <span class="theme-toggle-label" id="themeLabel">다크</span>
                     <div class="theme-toggle-track">
                         <div class="theme-toggle-thumb" id="themeIcon">🌙</div>
@@ -1117,9 +2404,9 @@
         </header>
 
         <!-- 진행률 대시보드 -->
-        <section class="dashboard">
+        <section class="dashboard" aria-labelledby="dashboardTitle" role="region">
             <div class="dashboard-header">
-                <h2>진행률 대시보드</h2>
+                <h2 id="dashboardTitle">진행률 대시보드</h2>
                 <div class="today-added">
                     오늘 추가: <strong id="todayCount">0</strong>개
                 </div>
@@ -1187,58 +2474,75 @@
             </div>
         </section>
 
-        <main>
+        <main role="main" id="mainContent">
             <!-- 입력 폼 -->
-            <form class="input-form" id="todoForm">
+            <form class="input-form" id="todoForm" aria-label="새 할 일 추가 (Alt+N)">
+                <label for="todoInput" class="sr-only">할 일 내용</label>
                 <input
                     type="text"
                     id="todoInput"
-                    placeholder="새로운 할 일을 입력하세요..."
+                    placeholder="새로운 할 일을 입력하세요... (Alt+N)"
                     autocomplete="off"
                     required
+                    aria-required="true"
                 >
-                <select id="categorySelect">
+                <label for="categorySelect" class="sr-only">카테고리 선택</label>
+                <select id="categorySelect" aria-label="카테고리">
                     <option value="업무">업무</option>
                     <option value="개인">개인</option>
                     <option value="공부">공부</option>
                 </select>
-                <button type="submit">추가</button>
+                <button type="submit" aria-label="할 일 추가">추가</button>
             </form>
 
             <!-- 검색 -->
-            <div class="search-container">
-                <span class="search-icon">🔍</span>
+            <div class="search-container" role="search">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <label for="searchInput" class="sr-only">할 일 검색 (Alt+F)</label>
                 <input
                     type="text"
                     class="search-input"
                     id="searchInput"
-                    placeholder="할 일 검색..."
+                    placeholder="할 일 검색... (Alt+F)"
                     autocomplete="off"
+                    aria-describedby="searchResultInfo"
                 >
-                <button class="search-clear" id="searchClear" type="button">✕</button>
-                <div class="search-result-info" id="searchResultInfo">
+                <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
+                <div class="search-result-info" id="searchResultInfo" role="status" aria-live="polite">
                     <span class="highlight" id="searchResultCount">0</span>개의 검색 결과
                 </div>
             </div>
 
-            <!-- 필터 탭 -->
-            <nav class="filter-tabs" id="filterTabs">
-                <button type="button" class="active" data-filter="전체">
-                    전체<span class="count-badge" id="countAll">0</span>
-                </button>
-                <button type="button" data-filter="업무">
-                    업무<span class="count-badge" id="countWork">0</span>
-                </button>
-                <button type="button" data-filter="개인">
-                    개인<span class="count-badge" id="countPersonal">0</span>
-                </button>
-                <button type="button" data-filter="공부">
-                    공부<span class="count-badge" id="countStudy">0</span>
-                </button>
-            </nav>
+            <!-- 필터 및 정렬 -->
+            <div class="filter-sort-container">
+                <nav class="filter-tabs" id="filterTabs" role="tablist" aria-label="카테고리 필터 (Alt+1~4)">
+                    <button type="button" class="active" data-filter="전체" role="tab" aria-selected="true" aria-controls="todoList">
+                        전체<span class="count-badge" id="countAll" aria-label="개수">0</span>
+                    </button>
+                    <button type="button" data-filter="업무" role="tab" aria-selected="false" aria-controls="todoList">
+                        업무<span class="count-badge" id="countWork" aria-label="개수">0</span>
+                    </button>
+                    <button type="button" data-filter="개인" role="tab" aria-selected="false" aria-controls="todoList">
+                        개인<span class="count-badge" id="countPersonal" aria-label="개수">0</span>
+                    </button>
+                    <button type="button" data-filter="공부" role="tab" aria-selected="false" aria-controls="todoList">
+                        공부<span class="count-badge" id="countStudy" aria-label="개수">0</span>
+                    </button>
+                </nav>
+                <div class="sort-container">
+                    <label for="sortSelect" class="sort-label">정렬:</label>
+                    <select class="sort-select" id="sortSelect" aria-label="정렬 옵션">
+                        <option value="manual">수동</option>
+                        <option value="newest">최신순</option>
+                        <option value="oldest">오래된순</option>
+                        <option value="category">카테고리순</option>
+                        <option value="completed">완료상태순</option>
+                    </select>
+                </div>
+            </div>
 
             <!-- 할 일 목록 컨테이너 -->
-            <section class="todo-list" id="todoList">
+            <section class="todo-list" id="todoList" role="tabpanel" aria-label="할 일 목록">
                 <div class="empty-message">
                     등록된 할 일이 없습니다.
                     <p>위 입력창에서 새로운 할 일을 추가해보세요!</p>
@@ -1247,8 +2551,8 @@
         </main>
 
         <!-- 푸터: 통계 정보 -->
-        <footer>
-            <div class="stats">
+        <footer role="contentinfo">
+            <div class="stats" aria-label="통계 정보">
                 <div class="stats-left">
                     <div class="stat-item">
                         전체: <strong id="totalCount">0</strong>개
@@ -1272,6 +2576,47 @@
         </footer>
     </div>
 
+    <!-- 토스트 알림 컨테이너 -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- 응원 메시지 모달 -->
+    <div class="encouragement-modal" id="encouragementModal" role="dialog" aria-labelledby="encouragementTitle" aria-modal="true">
+        <div class="encouragement-content">
+            <div class="encouragement-emoji" id="encouragementEmoji">🎉</div>
+            <h2 class="encouragement-title" id="encouragementTitle">대단해요!</h2>
+            <p class="encouragement-message" id="encouragementMessage">할 일을 완료했습니다!</p>
+            <p class="encouragement-stats" id="encouragementStats">오늘 3개 완료!</p>
+            <button class="encouragement-close" id="encouragementClose">계속하기</button>
+        </div>
+    </div>
+
+    <!-- 실행 취소 버튼 -->
+    <button class="undo-btn" id="undoBtn" aria-label="실행 취소 (Alt+Z)" disabled>
+        ↩️
+        <span class="undo-count" id="undoCount" style="display: none;">0</span>
+    </button>
+
+    <!-- 키보드 단축키 도움말 -->
+    <div class="keyboard-help">
+        <button class="keyboard-help-btn" id="keyboardHelpBtn" aria-label="키보드 단축키 도움말" aria-expanded="false" aria-controls="keyboardHelpModal">
+            ⌨️
+        </button>
+        <div class="keyboard-help-modal" id="keyboardHelpModal" role="dialog" aria-labelledby="keyboardHelpTitle" aria-hidden="true">
+            <h3 id="keyboardHelpTitle">키보드 단축키</h3>
+            <ul>
+                <li><span>새 할 일 입력</span><kbd>Alt+N</kbd></li>
+                <li><span>검색</span><kbd>Alt+F</kbd></li>
+                <li><span>다크모드 전환</span><kbd>Alt+D</kbd></li>
+                <li><span>전체 필터</span><kbd>Alt+1</kbd></li>
+                <li><span>업무 필터</span><kbd>Alt+2</kbd></li>
+                <li><span>개인 필터</span><kbd>Alt+3</kbd></li>
+                <li><span>공부 필터</span><kbd>Alt+4</kbd></li>
+                <li><span>실행 취소</span><kbd>Alt+Z</kbd></li>
+                <li><span>도움말 닫기</span><kbd>Esc</kbd></li>
+            </ul>
+        </div>
+    </div>
+
     <script>
         // ============================================================
         // 할 일 관리 앱 - JavaScript
@@ -1282,11 +2627,50 @@
         // ------------------------------------------------------------
         const STORAGE_KEY = 'todos';
         const THEME_KEY = 'theme';
+        const SORT_KEY = 'sortOption';
         const DEBOUNCE_DELAY = 300; // 디바운스 지연 시간 (ms)
+        const MAX_UNDO_STACK = 20; // 최대 되돌리기 스택 크기
+        const TOAST_DURATION = 4000; // 토스트 표시 시간 (ms)
         let todos = [];
         let currentFilter = '전체';
+
+        // 격언 목록
+        const quotes = [
+            { text: "시작이 반이다.", author: "아리스토텔레스" },
+            { text: "천 리 길도 한 걸음부터.", author: "노자" },
+            { text: "오늘 할 일을 내일로 미루지 마라.", author: "벤자민 프랭클린" },
+            { text: "작은 일에도 최선을 다하라.", author: "이순신" },
+            { text: "꾸준함이 천재를 이긴다.", author: "익명" },
+            { text: "할 수 있다고 믿으면 이미 반은 이룬 것이다.", author: "시어도어 루스벨트" },
+            { text: "성공은 매일 반복한 작은 노력의 합이다.", author: "로버트 콜리어" },
+            { text: "지금 이 순간에 집중하라.", author: "마하트마 간디" },
+            { text: "실패는 성공의 어머니다.", author: "토마스 에디슨" },
+            { text: "포기하지 않으면 실패는 없다.", author: "윈스턴 처칠" },
+            { text: "오늘의 나는 어제의 나보다 낫다.", author: "익명" },
+            { text: "작게 시작해서 크게 이루어라.", author: "익명" },
+            { text: "한 번에 한 가지씩, 하지만 최선을 다해.", author: "마크 트웨인" },
+            { text: "미래는 오늘 우리가 무엇을 하느냐에 달려있다.", author: "마하트마 간디" },
+            { text: "완벽보다 완료가 낫다.", author: "페이스북 격언" }
+        ];
+
+        // 응원 메시지 목록
+        const encouragementMessages = [
+            { emoji: "🎉", title: "대단해요!", message: "한 걸음 더 나아갔어요!" },
+            { emoji: "🌟", title: "멋져요!", message: "꾸준히 해내고 있어요!" },
+            { emoji: "💪", title: "화이팅!", message: "이 기세로 계속 달려요!" },
+            { emoji: "🏆", title: "최고예요!", message: "오늘도 목표를 향해 전진!" },
+            { emoji: "✨", title: "빛나요!", message: "당신의 노력이 빛나고 있어요!" },
+            { emoji: "🚀", title: "대박!", message: "목표를 향해 로켓처럼!" },
+            { emoji: "🎯", title: "정조준!", message: "하나씩 정확하게 완료!" },
+            { emoji: "🔥", title: "불타오르네!", message: "열정이 느껴져요!" },
+            { emoji: "👏", title: "짝짝짝!", message: "스스로에게 박수를!" },
+            { emoji: "💎", title: "보석같아요!", message: "당신의 노력은 값져요!" }
+        ];
         let currentTheme = 'light';
         let searchQuery = ''; // 현재 검색어
+        let currentSort = 'manual'; // 현재 정렬 옵션
+        let draggedItem = null; // 드래그 중인 아이템
+        let undoStack = []; // 되돌리기 스택
 
         // ------------------------------------------------------------
         // DOM 요소 참조
@@ -1332,6 +2716,34 @@
         const searchClear = document.getElementById('searchClear');
         const searchResultInfo = document.getElementById('searchResultInfo');
         const searchResultCount = document.getElementById('searchResultCount');
+
+        // 정렬 요소
+        const sortSelect = document.getElementById('sortSelect');
+
+        // 접근성 요소
+        const liveRegion = document.getElementById('liveRegion');
+        const keyboardHelpBtn = document.getElementById('keyboardHelpBtn');
+        const keyboardHelpModal = document.getElementById('keyboardHelpModal');
+
+        // 격언 요소
+        const quoteText = document.getElementById('quoteText');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const quoteRefresh = document.getElementById('quoteRefresh');
+
+        // 토스트 요소
+        const toastContainer = document.getElementById('toastContainer');
+
+        // 응원 모달 요소
+        const encouragementModal = document.getElementById('encouragementModal');
+        const encouragementEmoji = document.getElementById('encouragementEmoji');
+        const encouragementTitle = document.getElementById('encouragementTitle');
+        const encouragementMessage = document.getElementById('encouragementMessage');
+        const encouragementStats = document.getElementById('encouragementStats');
+        const encouragementClose = document.getElementById('encouragementClose');
+
+        // 실행 취소 버튼 요소
+        const undoBtn = document.getElementById('undoBtn');
+        const undoCount = document.getElementById('undoCount');
 
         // ------------------------------------------------------------
         // 유틸리티 함수
@@ -1423,6 +2835,703 @@
         }
 
         // ------------------------------------------------------------
+        // 정렬 관련 함수
+        // ------------------------------------------------------------
+
+        /**
+         * 정렬 옵션 저장
+         */
+        function saveSortOption(option) {
+            localStorage.setItem(SORT_KEY, option);
+        }
+
+        /**
+         * 정렬 옵션 불러오기
+         */
+        function loadSortOption() {
+            return localStorage.getItem(SORT_KEY) || 'manual';
+        }
+
+        /**
+         * 정렬 옵션 설정
+         * @param {string} option - 정렬 옵션
+         */
+        function setSortOption(option) {
+            currentSort = option;
+            saveSortOption(option);
+            renderTodos();
+        }
+
+        /**
+         * 할 일 목록 정렬
+         * @param {Array} todosToSort - 정렬할 할 일 배열
+         * @returns {Array} 정렬된 할 일 배열
+         */
+        function sortTodos(todosToSort) {
+            // 원본 배열 보호를 위해 복사
+            const sorted = [...todosToSort];
+
+            switch (currentSort) {
+                case 'newest':
+                    // 최신순: createdAt 내림차순
+                    return sorted.sort((a, b) =>
+                        new Date(b.createdAt) - new Date(a.createdAt)
+                    );
+
+                case 'oldest':
+                    // 오래된순: createdAt 오름차순
+                    return sorted.sort((a, b) =>
+                        new Date(a.createdAt) - new Date(b.createdAt)
+                    );
+
+                case 'category':
+                    // 카테고리순: 업무 > 개인 > 공부
+                    const categoryOrder = { '업무': 1, '개인': 2, '공부': 3 };
+                    return sorted.sort((a, b) =>
+                        categoryOrder[a.category] - categoryOrder[b.category]
+                    );
+
+                case 'completed':
+                    // 완료상태순: 미완료 먼저, 그 다음 완료
+                    return sorted.sort((a, b) => {
+                        if (a.completed === b.completed) return 0;
+                        return a.completed ? 1 : -1;
+                    });
+
+                case 'manual':
+                default:
+                    // 수동: 원래 순서 유지 (todos 배열 순서)
+                    return sorted;
+            }
+        }
+
+        // ------------------------------------------------------------
+        // 접근성 관련 함수
+        // ------------------------------------------------------------
+
+        /**
+         * 스크린리더에 알림 전달
+         * @param {string} message - 알림 메시지
+         */
+        function announce(message) {
+            liveRegion.textContent = message;
+            // 같은 메시지 반복을 위해 잠시 후 초기화
+            setTimeout(() => {
+                liveRegion.textContent = '';
+            }, 1000);
+        }
+
+        /**
+         * Undo 스택에 현재 상태 저장
+         */
+        function saveToUndoStack() {
+            undoStack.push(JSON.stringify(todos));
+            // 스택 크기 제한
+            if (undoStack.length > MAX_UNDO_STACK) {
+                undoStack.shift();
+            }
+            // 버튼 상태 업데이트
+            updateUndoButton();
+        }
+
+        /**
+         * 마지막 작업 되돌리기
+         */
+        function undo() {
+            if (undoStack.length === 0) {
+                announce('되돌릴 작업이 없습니다');
+                showToast('info', '되돌리기', '되돌릴 작업이 없습니다.');
+                return;
+            }
+
+            const previousState = undoStack.pop();
+            todos = JSON.parse(previousState);
+            saveTodos(todos);
+            renderTodos();
+            announce('작업을 되돌렸습니다');
+            showToast('success', '되돌리기 완료', '이전 상태로 복원되었습니다.');
+            // 버튼 상태 업데이트
+            updateUndoButton();
+        }
+
+        /**
+         * 필터 탭 ARIA 상태 업데이트
+         */
+        function updateFilterAriaStates() {
+            const buttons = filterTabs.querySelectorAll('button');
+            buttons.forEach(btn => {
+                const isSelected = btn.dataset.filter === currentFilter;
+                btn.setAttribute('aria-selected', isSelected);
+            });
+        }
+
+        /**
+         * 키보드 도움말 토글
+         */
+        function toggleKeyboardHelp() {
+            const isVisible = keyboardHelpModal.classList.contains('visible');
+            keyboardHelpModal.classList.toggle('visible');
+            keyboardHelpModal.setAttribute('aria-hidden', isVisible);
+            keyboardHelpBtn.setAttribute('aria-expanded', !isVisible);
+
+            if (!isVisible) {
+                // 모달이 열릴 때 첫 번째 항목에 포커스
+                keyboardHelpModal.focus();
+            }
+        }
+
+        /**
+         * 키보드 도움말 닫기
+         */
+        function closeKeyboardHelp() {
+            keyboardHelpModal.classList.remove('visible');
+            keyboardHelpModal.setAttribute('aria-hidden', 'true');
+            keyboardHelpBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        // ------------------------------------------------------------
+        // 격언 관련 함수
+        // ------------------------------------------------------------
+
+        /**
+         * 랜덤 격언 가져오기
+         */
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            return quotes[randomIndex];
+        }
+
+        /**
+         * 격언 표시
+         */
+        function displayQuote() {
+            const quote = getRandomQuote();
+            quoteText.textContent = quote.text;
+            quoteAuthor.textContent = `- ${quote.author}`;
+        }
+
+        /**
+         * 격언 새로고침 (애니메이션 포함)
+         */
+        function refreshQuote() {
+            quoteText.style.opacity = '0';
+            quoteAuthor.style.opacity = '0';
+
+            setTimeout(() => {
+                displayQuote();
+                quoteText.style.opacity = '1';
+                quoteAuthor.style.opacity = '1';
+            }, 200);
+        }
+
+        // ------------------------------------------------------------
+        // 토스트 알림 관련 함수
+        // ------------------------------------------------------------
+
+        /**
+         * 토스트 알림 표시
+         * @param {string} type - 토스트 유형 ('warning', 'success', 'info')
+         * @param {string} title - 제목
+         * @param {string} message - 메시지
+         * @param {number} duration - 표시 시간 (ms)
+         */
+        function showToast(type, title, message, duration = TOAST_DURATION) {
+            const icons = {
+                warning: '⚠️',
+                success: '✅',
+                info: 'ℹ️'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type]}</span>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" aria-label="닫기">×</button>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            // 닫기 버튼 이벤트
+            const closeBtn = toast.querySelector('.toast-close');
+            closeBtn.addEventListener('click', () => hideToast(toast));
+
+            // 자동 숨김
+            setTimeout(() => hideToast(toast), duration);
+
+            return toast;
+        }
+
+        /**
+         * 토스트 숨기기
+         */
+        function hideToast(toast) {
+            if (!toast || !toast.parentElement) return;
+            toast.classList.add('hiding');
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 300);
+        }
+
+        // ------------------------------------------------------------
+        // 중복 검사 함수
+        // ------------------------------------------------------------
+
+        /**
+         * 중복 할 일 검사
+         * @param {string} text - 검사할 텍스트
+         * @returns {object|null} 중복된 할 일 또는 null
+         */
+        function findDuplicateTodo(text) {
+            const normalizedText = text.trim().toLowerCase();
+            return todos.find(todo =>
+                todo.text.toLowerCase() === normalizedText
+            );
+        }
+
+        /**
+         * 유사한 할 일 검사 (80% 이상 유사)
+         * @param {string} text - 검사할 텍스트
+         * @returns {object|null} 유사한 할 일 또는 null
+         */
+        function findSimilarTodo(text) {
+            const normalizedText = text.trim().toLowerCase();
+
+            for (const todo of todos) {
+                const todoText = todo.text.toLowerCase();
+                const similarity = calculateSimilarity(normalizedText, todoText);
+                if (similarity >= 0.8 && similarity < 1) {
+                    return { todo, similarity: Math.round(similarity * 100) };
+                }
+            }
+            return null;
+        }
+
+        /**
+         * 문자열 유사도 계산 (Levenshtein 거리 기반)
+         */
+        function calculateSimilarity(str1, str2) {
+            const longer = str1.length > str2.length ? str1 : str2;
+            const shorter = str1.length > str2.length ? str2 : str1;
+
+            if (longer.length === 0) return 1.0;
+
+            const editDistance = levenshteinDistance(longer, shorter);
+            return (longer.length - editDistance) / longer.length;
+        }
+
+        /**
+         * Levenshtein 거리 계산
+         */
+        function levenshteinDistance(str1, str2) {
+            const matrix = [];
+
+            for (let i = 0; i <= str2.length; i++) {
+                matrix[i] = [i];
+            }
+
+            for (let j = 0; j <= str1.length; j++) {
+                matrix[0][j] = j;
+            }
+
+            for (let i = 1; i <= str2.length; i++) {
+                for (let j = 1; j <= str1.length; j++) {
+                    if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
+                        matrix[i][j] = matrix[i - 1][j - 1];
+                    } else {
+                        matrix[i][j] = Math.min(
+                            matrix[i - 1][j - 1] + 1,
+                            matrix[i][j - 1] + 1,
+                            matrix[i - 1][j] + 1
+                        );
+                    }
+                }
+            }
+
+            return matrix[str2.length][str1.length];
+        }
+
+        // ------------------------------------------------------------
+        // 응원 메시지 관련 함수
+        // ------------------------------------------------------------
+
+        /**
+         * 랜덤 응원 메시지 가져오기
+         */
+        function getRandomEncouragement() {
+            const randomIndex = Math.floor(Math.random() * encouragementMessages.length);
+            return encouragementMessages[randomIndex];
+        }
+
+        /**
+         * 오늘 완료한 할 일 개수 가져오기
+         */
+        function getTodayCompletedCount() {
+            const today = new Date().toDateString();
+            // 참고: 완료 시간을 별도로 저장하지 않으므로 오늘 생성된 할 일 중 완료된 것만 카운트
+            return todos.filter(todo => {
+                return todo.completed && new Date(todo.createdAt).toDateString() === today;
+            }).length;
+        }
+
+        /**
+         * 응원 모달 표시
+         */
+        function showEncouragement() {
+            const msg = getRandomEncouragement();
+            const todayCompleted = todos.filter(t => t.completed).length;
+            const total = todos.length;
+
+            encouragementEmoji.textContent = msg.emoji;
+            encouragementTitle.textContent = msg.title;
+            encouragementMessage.textContent = msg.message;
+
+            if (todayCompleted === total && total > 0) {
+                encouragementStats.textContent = `🎊 모든 할 일 완료! (${todayCompleted}개)`;
+            } else {
+                encouragementStats.textContent = `완료: ${todayCompleted}/${total}개`;
+            }
+
+            encouragementModal.classList.add('visible');
+        }
+
+        /**
+         * 응원 모달 닫기
+         */
+        function hideEncouragement() {
+            encouragementModal.classList.remove('visible');
+        }
+
+        /**
+         * 마일스톤 체크 (5개 단위로 특별 응원)
+         */
+        function checkMilestone() {
+            const completedCount = todos.filter(t => t.completed).length;
+            const total = todos.length;
+
+            // 모든 할 일 완료 시
+            if (completedCount === total && total > 0) {
+                showEncouragement();
+                return;
+            }
+
+            // 5개 단위 마일스톤
+            if (completedCount > 0 && completedCount % 5 === 0) {
+                showEncouragement();
+            }
+        }
+
+        // ------------------------------------------------------------
+        // 실행 취소 UI 업데이트
+        // ------------------------------------------------------------
+
+        /**
+         * 실행 취소 버튼 상태 업데이트
+         */
+        function updateUndoButton() {
+            const count = undoStack.length;
+            undoBtn.disabled = count === 0;
+
+            if (count > 0) {
+                undoCount.textContent = count;
+                undoCount.style.display = 'flex';
+            } else {
+                undoCount.style.display = 'none';
+            }
+        }
+
+        // ------------------------------------------------------------
+        // 터치 제스처 관련 함수 (모바일)
+        // ------------------------------------------------------------
+
+        // 터치 관련 변수
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchCurrentX = 0;
+        let touchCurrentY = 0;
+        let swipingElement = null;
+        let isSwiping = false;
+        const SWIPE_THRESHOLD = 80; // 스와이프 인식 최소 거리
+        const SWIPE_VELOCITY_THRESHOLD = 0.5; // 스와이프 속도 임계값
+
+        /**
+         * 터치 디바이스 여부 확인
+         */
+        function isTouchDevice() {
+            return ('ontouchstart' in window) ||
+                   (navigator.maxTouchPoints > 0) ||
+                   (navigator.msMaxTouchPoints > 0);
+        }
+
+        /**
+         * 터치 시작 핸들러
+         */
+        function handleTouchStart(e) {
+            const todoItem = e.target.closest('.todo-item');
+            if (!todoItem) return;
+
+            // 버튼이나 체크박스 터치 시 스와이프 비활성화
+            if (e.target.closest('button') || e.target.closest('input')) return;
+
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            swipingElement = todoItem;
+
+            // 터치 피드백
+            todoItem.classList.add('touch-active');
+        }
+
+        /**
+         * 터치 이동 핸들러
+         */
+        function handleTouchMove(e) {
+            if (!swipingElement) return;
+
+            touchCurrentX = e.touches[0].clientX;
+            touchCurrentY = e.touches[0].clientY;
+
+            const deltaX = touchCurrentX - touchStartX;
+            const deltaY = touchCurrentY - touchStartY;
+
+            // 수직 스크롤 중이면 스와이프 비활성화
+            if (Math.abs(deltaY) > Math.abs(deltaX) && !isSwiping) {
+                swipingElement.classList.remove('touch-active');
+                swipingElement = null;
+                return;
+            }
+
+            // 스와이프 시작
+            if (Math.abs(deltaX) > 10 && !isSwiping) {
+                isSwiping = true;
+                swipingElement.classList.add('swiping');
+                swipingElement.classList.remove('touch-active');
+
+                // 스와이프 방향에 따른 클래스 추가
+                if (deltaX < 0) {
+                    swipingElement.classList.add('swiping-right');
+                    swipingElement.classList.remove('swiping-left');
+                } else {
+                    swipingElement.classList.add('swiping-left');
+                    swipingElement.classList.remove('swiping-right');
+                }
+            }
+
+            if (isSwiping) {
+                e.preventDefault(); // 스크롤 방지
+                // 스와이프 제한 (-150 ~ 150)
+                const limitedDelta = Math.max(-150, Math.min(150, deltaX));
+                swipingElement.style.transform = `translateX(${limitedDelta}px)`;
+            }
+        }
+
+        /**
+         * 터치 종료 핸들러
+         */
+        function handleTouchEnd(e) {
+            if (!swipingElement) return;
+
+            swipingElement.classList.remove('touch-active');
+
+            if (isSwiping) {
+                const deltaX = touchCurrentX - touchStartX;
+                const todoId = parseInt(swipingElement.dataset.id);
+
+                // 왼쪽으로 스와이프 (삭제)
+                if (deltaX < -SWIPE_THRESHOLD) {
+                    // 삭제 애니메이션
+                    swipingElement.style.transform = 'translateX(-100%)';
+                    swipingElement.style.opacity = '0';
+                    setTimeout(() => {
+                        deleteTodo(todoId);
+                    }, 200);
+                }
+                // 오른쪽으로 스와이프 (완료 토글)
+                else if (deltaX > SWIPE_THRESHOLD) {
+                    swipingElement.style.transform = 'translateX(100%)';
+                    setTimeout(() => {
+                        toggleTodo(todoId);
+                    }, 150);
+                }
+                // 스와이프 취소
+                else {
+                    swipingElement.style.transform = '';
+                }
+
+                // 클래스 정리
+                swipingElement.classList.remove('swiping', 'swiping-left', 'swiping-right');
+            }
+
+            // 상태 초기화
+            swipingElement = null;
+            isSwiping = false;
+            touchStartX = 0;
+            touchStartY = 0;
+            touchCurrentX = 0;
+            touchCurrentY = 0;
+        }
+
+        /**
+         * 터치 취소 핸들러
+         */
+        function handleTouchCancel() {
+            if (swipingElement) {
+                swipingElement.style.transform = '';
+                swipingElement.classList.remove('swiping', 'swiping-left', 'swiping-right', 'touch-active');
+            }
+            swipingElement = null;
+            isSwiping = false;
+        }
+
+        /**
+         * 리플 효과 생성
+         */
+        function createRipple(element, e) {
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = (e.clientX || e.touches[0].clientX) - rect.left - size / 2;
+            const y = (e.clientY || e.touches[0].clientY) - rect.top - size / 2;
+
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple';
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+
+            element.appendChild(ripple);
+
+            ripple.addEventListener('animationend', () => {
+                ripple.remove();
+            });
+        }
+
+        /**
+         * 터치 이벤트 설정
+         */
+        function setupTouchEvents() {
+            if (!isTouchDevice()) return;
+
+            // 할 일 목록에 터치 이벤트 위임
+            todoList.addEventListener('touchstart', handleTouchStart, { passive: true });
+            todoList.addEventListener('touchmove', handleTouchMove, { passive: false });
+            todoList.addEventListener('touchend', handleTouchEnd, { passive: true });
+            todoList.addEventListener('touchcancel', handleTouchCancel, { passive: true });
+
+            // 버튼에 리플 효과
+            document.addEventListener('touchstart', (e) => {
+                const button = e.target.closest('button:not(.todo-item .btn)');
+                if (button && button.classList.contains('ripple-container')) {
+                    createRipple(button, e);
+                }
+            }, { passive: true });
+        }
+
+        /**
+         * 진동 피드백 (지원하는 경우)
+         */
+        function vibrate(pattern = 10) {
+            if ('vibrate' in navigator) {
+                navigator.vibrate(pattern);
+            }
+        }
+
+        // ------------------------------------------------------------
+        // 드래그앤드롭 관련 함수
+        // ------------------------------------------------------------
+
+        /**
+         * 드래그 시작
+         */
+        function handleDragStart(e) {
+            if (currentSort !== 'manual') return;
+
+            const todoItem = e.target.closest('.todo-item');
+            if (!todoItem) return;
+
+            draggedItem = todoItem;
+            todoItem.classList.add('dragging');
+
+            // 드래그 이미지 설정
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', todoItem.dataset.id);
+        }
+
+        /**
+         * 드래그 종료
+         */
+        function handleDragEnd(e) {
+            if (draggedItem) {
+                draggedItem.classList.remove('dragging');
+                draggedItem = null;
+            }
+
+            // 모든 drag-over 클래스 제거
+            document.querySelectorAll('.drag-over').forEach(item => {
+                item.classList.remove('drag-over');
+            });
+        }
+
+        /**
+         * 드래그 오버 (드롭 영역 위로 지나갈 때)
+         */
+        function handleDragOver(e) {
+            e.preventDefault();
+            if (currentSort !== 'manual') return;
+
+            const todoItem = e.target.closest('.todo-item');
+            if (!todoItem || todoItem === draggedItem) return;
+
+            e.dataTransfer.dropEffect = 'move';
+            todoItem.classList.add('drag-over');
+        }
+
+        /**
+         * 드래그 리브 (드롭 영역을 벗어날 때)
+         */
+        function handleDragLeave(e) {
+            const todoItem = e.target.closest('.todo-item');
+            if (todoItem) {
+                todoItem.classList.remove('drag-over');
+            }
+        }
+
+        /**
+         * 드롭
+         */
+        function handleDrop(e) {
+            e.preventDefault();
+            if (currentSort !== 'manual') return;
+
+            const todoItem = e.target.closest('.todo-item');
+            if (!todoItem || !draggedItem || todoItem === draggedItem) return;
+
+            todoItem.classList.remove('drag-over');
+
+            const draggedId = parseInt(draggedItem.dataset.id);
+            const targetId = parseInt(todoItem.dataset.id);
+
+            // 배열에서 위치 변경
+            const draggedIndex = todos.findIndex(t => t.id === draggedId);
+            const targetIndex = todos.findIndex(t => t.id === targetId);
+
+            if (draggedIndex === -1 || targetIndex === -1) return;
+
+            // 드래그한 아이템 제거
+            const [removed] = todos.splice(draggedIndex, 1);
+
+            // 타겟 위치에 삽입
+            todos.splice(targetIndex, 0, removed);
+
+            // 저장 및 렌더링
+            saveTodos(todos);
+            renderTodos();
+        }
+
+        // ------------------------------------------------------------
         // 테마 관리 함수
         // ------------------------------------------------------------
 
@@ -1460,9 +3569,13 @@
             if (theme === 'dark') {
                 themeLabel.textContent = '라이트';
                 themeIcon.textContent = '☀️';
+                themeToggle.setAttribute('aria-pressed', 'true');
+                themeToggle.setAttribute('aria-label', '라이트 모드로 전환 (Alt+D)');
             } else {
                 themeLabel.textContent = '다크';
                 themeIcon.textContent = '🌙';
+                themeToggle.setAttribute('aria-pressed', 'false');
+                themeToggle.setAttribute('aria-label', '다크 모드로 전환 (Alt+D)');
             }
         }
 
@@ -1516,10 +3629,41 @@
                 const validCategories = ['업무', '개인', '공부'];
                 if (!validCategories.includes(category)) category = '개인';
 
+                // 중복 검사
+                const duplicate = findDuplicateTodo(text);
+                if (duplicate) {
+                    showToast(
+                        'warning',
+                        '중복된 할 일',
+                        `"${duplicate.text}"이(가) 이미 존재합니다. (${duplicate.category})`
+                    );
+                    announce('중복된 할 일이 이미 존재합니다');
+                    return null;
+                }
+
+                // 유사한 할 일 검사
+                const similar = findSimilarTodo(text);
+                if (similar) {
+                    showToast(
+                        'info',
+                        '유사한 할 일 발견',
+                        `"${similar.todo.text}"와(과) ${similar.similarity}% 유사합니다.`
+                    );
+                }
+
+                // Undo 스택에 현재 상태 저장
+                saveToUndoStack();
+
                 const newTodo = createTodo(text.trim(), category);
                 todos.unshift(newTodo);
                 saveTodos(todos);
                 renderTodos();
+
+                // 성공 토스트
+                showToast('success', '할 일 추가됨', `"${text.trim()}" (${category})`);
+
+                // 스크린리더 알림
+                announce(`${category} 카테고리에 할 일이 추가되었습니다: ${text.trim()}`);
 
                 return newTodo;
             } catch (error) {
@@ -1532,6 +3676,11 @@
             try {
                 const index = todos.findIndex(todo => todo.id === id);
                 if (index === -1) return false;
+
+                const todoText = todos[index].text;
+
+                // Undo 스택에 현재 상태 저장
+                saveToUndoStack();
 
                 // 삭제 애니메이션을 위해 요소 찾기
                 const element = document.querySelector(`[data-id="${id}"]`);
@@ -1548,6 +3697,9 @@
                     renderTodos();
                 }
 
+                // 스크린리더 알림
+                announce(`할 일이 삭제되었습니다: ${todoText}`);
+
                 return true;
             } catch (error) {
                 console.error('할 일 삭제 오류:', error);
@@ -1560,9 +3712,21 @@
                 const todo = todos.find(todo => todo.id === id);
                 if (!todo) return false;
 
+                // Undo 스택에 현재 상태 저장
+                saveToUndoStack();
+
                 todo.completed = !todo.completed;
                 saveTodos(todos);
                 renderTodos();
+
+                // 스크린리더 알림
+                const status = todo.completed ? '완료' : '미완료';
+                announce(`${todo.text}이(가) ${status}로 변경되었습니다`);
+
+                // 완료 시 응원 메시지 (마일스톤 체크)
+                if (todo.completed) {
+                    checkMilestone();
+                }
 
                 return true;
             } catch (error) {
@@ -1571,16 +3735,38 @@
             }
         }
 
-        function editTodo(id, newText) {
+        function editTodo(id, newText, newCategory = null) {
             try {
                 if (!newText || newText.trim() === '') return false;
 
                 const todo = todos.find(todo => todo.id === id);
                 if (!todo) return false;
 
+                // Undo 스택에 현재 상태 저장
+                saveToUndoStack();
+
+                const oldCategory = todo.category;
+
+                // 텍스트 업데이트
                 todo.text = newText.trim();
+
+                // 카테고리 업데이트 (제공된 경우)
+                if (newCategory) {
+                    const validCategories = ['업무', '개인', '공부'];
+                    if (validCategories.includes(newCategory)) {
+                        todo.category = newCategory;
+                    }
+                }
+
                 saveTodos(todos);
                 renderTodos();
+
+                // 스크린리더 알림
+                if (newCategory && newCategory !== oldCategory) {
+                    announce(`할 일이 수정되었습니다: ${newText.trim()} (${oldCategory}에서 ${newCategory}로 이동)`);
+                } else {
+                    announce(`할 일이 수정되었습니다: ${newText.trim()}`);
+                }
 
                 return true;
             } catch (error) {
@@ -1603,6 +3789,9 @@
             // 검색 필터 적용
             filtered = filterBySearch(filtered);
 
+            // 정렬 적용
+            filtered = sortTodos(filtered);
+
             return filtered;
         }
 
@@ -1617,6 +3806,12 @@
                     btn.classList.add('active');
                 }
             });
+
+            // ARIA 상태 업데이트
+            updateFilterAriaStates();
+
+            // 스크린리더 알림
+            announce(`${filter} 필터가 선택되었습니다`);
 
             renderTodos();
         }
@@ -1647,24 +3842,59 @@
                 }
                 todoList.innerHTML = `<div class="empty-message">${emptyMsg}</div>`;
             } else {
+                // 드래그 가능 여부 (수동 정렬일 때만)
+                const isDraggable = currentSort === 'manual';
+                // 터치 디바이스 여부
+                const isTouch = isTouchDevice();
+
                 // 할 일 목록 렌더링 (검색어 하이라이트 적용)
-                todoList.innerHTML = filteredTodos.map(todo => `
-                    <div class="todo-item ${todo.completed ? 'completed' : ''}" data-id="${todo.id}">
+                todoList.innerHTML = filteredTodos.map((todo, index) => `
+                    <div class="todo-item ${todo.completed ? 'completed' : ''} ${isDraggable ? 'draggable' : ''} ${isTouch ? 'swipeable' : ''}"
+                         data-id="${todo.id}"
+                         role="listitem"
+                         aria-label="${escapeHtml(todo.text)}, ${todo.category}, ${todo.completed ? '완료됨' : '미완료'}"
+                         ${isDraggable ? 'draggable="true"' : ''}>
+                        ${isTouch ? '<div class="swipe-action-complete" aria-hidden="true">✓</div>' : ''}
+                        ${isDraggable ? '<span class="drag-handle" aria-hidden="true">⋮⋮</span>' : ''}
                         <div class="checkbox-wrapper">
-                            <input type="checkbox" ${todo.completed ? 'checked' : ''} data-action="toggle">
+                            <input type="checkbox"
+                                   ${todo.completed ? 'checked' : ''}
+                                   data-action="toggle"
+                                   aria-label="${escapeHtml(todo.text)} ${todo.completed ? '완료 취소' : '완료로 표시'}">
                         </div>
                         <span class="todo-text" data-action="edit-start">${highlightSearchText(todo.text, searchQuery)}</span>
-                        <span class="category-tag ${todo.category}">${todo.category}</span>
+                        <span class="category-tag ${todo.category}" aria-label="카테고리: ${todo.category}">${todo.category}</span>
                         <div class="actions">
-                            <button class="btn edit-btn" data-action="edit-start">수정</button>
-                            <button class="btn delete-btn" data-action="delete">삭제</button>
+                            <button class="btn edit-btn" data-action="edit-start" aria-label="${escapeHtml(todo.text)} 수정">수정</button>
+                            <button class="btn delete-btn" data-action="delete" aria-label="${escapeHtml(todo.text)} 삭제">삭제</button>
                         </div>
+                        ${isTouch ? '<div class="swipe-action" aria-hidden="true">🗑️</div>' : ''}
                     </div>
                 `).join('');
+
+                // 드래그앤드롭 이벤트 등록 (수동 정렬일 때만)
+                if (isDraggable) {
+                    setupDragAndDrop();
+                }
             }
 
             // 통계 업데이트
             updateStats();
+        }
+
+        /**
+         * 드래그앤드롭 이벤트 설정
+         */
+        function setupDragAndDrop() {
+            const items = todoList.querySelectorAll('.todo-item.draggable');
+
+            items.forEach(item => {
+                item.addEventListener('dragstart', handleDragStart);
+                item.addEventListener('dragend', handleDragEnd);
+                item.addEventListener('dragover', handleDragOver);
+                item.addEventListener('dragleave', handleDragLeave);
+                item.addEventListener('drop', handleDrop);
+            });
         }
 
         // HTML 이스케이프 (XSS 방지)
@@ -1683,12 +3913,29 @@
             if (!element) return;
 
             const textSpan = element.querySelector('.todo-text');
+            const categoryTag = element.querySelector('.category-tag');
             const actionsDiv = element.querySelector('.actions');
 
-            // 입력 필드로 교체
+            // 카테고리 선택 옵션 생성
+            const categories = ['업무', '개인', '공부'];
+            const categoryOptions = categories.map(cat =>
+                `<option value="${cat}" ${cat === todo.category ? 'selected' : ''}>${cat}</option>`
+            ).join('');
+
+            // 텍스트와 카테고리를 입력 필드로 교체
             textSpan.outerHTML = `
-                <input type="text" class="edit-input" value="${escapeHtml(todo.text)}" data-id="${todoId}">
+                <div class="edit-wrapper">
+                    <input type="text" class="edit-input" value="${escapeHtml(todo.text)}" data-id="${todoId}">
+                    <select class="edit-category" data-id="${todoId}">
+                        ${categoryOptions}
+                    </select>
+                </div>
             `;
+
+            // 기존 카테고리 태그 숨기기
+            if (categoryTag) {
+                categoryTag.style.display = 'none';
+            }
 
             // 버튼 교체
             actionsDiv.innerHTML = `
@@ -1698,17 +3945,27 @@
 
             // 입력 필드에 포커스
             const input = element.querySelector('.edit-input');
+            const categorySelect = element.querySelector('.edit-category');
             input.focus();
             input.select();
 
+            // 저장 함수
+            const saveEdit = () => {
+                editTodo(todoId, input.value, categorySelect.value);
+            };
+
             // Enter/Escape 키 처리
-            input.addEventListener('keydown', (e) => {
+            const handleKeydown = (e) => {
                 if (e.key === 'Enter') {
-                    editTodo(todoId, input.value);
+                    e.preventDefault();
+                    saveEdit();
                 } else if (e.key === 'Escape') {
                     renderTodos();
                 }
-            });
+            };
+
+            input.addEventListener('keydown', handleKeydown);
+            categorySelect.addEventListener('keydown', handleKeydown);
         }
 
         // ------------------------------------------------------------
@@ -1858,7 +4115,11 @@
                     break;
                 case 'edit-save':
                     const input = todoItem.querySelector('.edit-input');
-                    if (input) editTodo(todoId, input.value);
+                    const categorySelect = todoItem.querySelector('.edit-category');
+                    if (input) {
+                        const newCategory = categorySelect ? categorySelect.value : null;
+                        editTodo(todoId, input.value, newCategory);
+                    }
                     break;
                 case 'edit-cancel':
                     renderTodos();
@@ -1900,8 +4161,99 @@
         // 검색어 지우기 버튼
         searchClear.addEventListener('click', clearSearch);
 
+        // 정렬 옵션 변경
+        sortSelect.addEventListener('change', (e) => {
+            setSortOption(e.target.value);
+        });
+
         // 테마 토글 버튼 클릭
         themeToggle.addEventListener('click', toggleTheme);
+
+        // 격언 새로고침 버튼 클릭
+        quoteRefresh.addEventListener('click', refreshQuote);
+
+        // 실행 취소 버튼 클릭
+        undoBtn.addEventListener('click', undo);
+
+        // 응원 모달 닫기 버튼
+        encouragementClose.addEventListener('click', hideEncouragement);
+
+        // 응원 모달 배경 클릭 시 닫기
+        encouragementModal.addEventListener('click', (e) => {
+            if (e.target === encouragementModal) {
+                hideEncouragement();
+            }
+        });
+
+        // 키보드 도움말 버튼 이벤트
+        keyboardHelpBtn.addEventListener('click', toggleKeyboardHelp);
+
+        // 키보드 도움말 모달 외부 클릭 시 닫기
+        document.addEventListener('click', (e) => {
+            if (!keyboardHelpModal.contains(e.target) && !keyboardHelpBtn.contains(e.target)) {
+                closeKeyboardHelp();
+            }
+        });
+
+        // 전역 키보드 단축키
+        document.addEventListener('keydown', (e) => {
+            // Escape: 모달 닫기
+            if (e.key === 'Escape') {
+                closeKeyboardHelp();
+                hideEncouragement();
+                return;
+            }
+
+            // Alt 키 조합
+            if (e.altKey) {
+                switch (e.key.toLowerCase()) {
+                    case 'n':
+                        // 새 할 일 입력 포커스
+                        e.preventDefault();
+                        todoInput.focus();
+                        announce('할 일 입력 필드로 이동했습니다');
+                        break;
+                    case 'f':
+                        // 검색 포커스
+                        e.preventDefault();
+                        searchInput.focus();
+                        announce('검색 필드로 이동했습니다');
+                        break;
+                    case 'd':
+                        // 다크모드 전환
+                        e.preventDefault();
+                        toggleTheme();
+                        const themeName = currentTheme === 'dark' ? '다크 모드' : '라이트 모드';
+                        announce(`${themeName}로 전환되었습니다`);
+                        break;
+                    case '1':
+                        // 전체 필터
+                        e.preventDefault();
+                        setFilter('전체');
+                        break;
+                    case '2':
+                        // 업무 필터
+                        e.preventDefault();
+                        setFilter('업무');
+                        break;
+                    case '3':
+                        // 개인 필터
+                        e.preventDefault();
+                        setFilter('개인');
+                        break;
+                    case '4':
+                        // 공부 필터
+                        e.preventDefault();
+                        setFilter('공부');
+                        break;
+                    case 'z':
+                        // 실행 취소
+                        e.preventDefault();
+                        undo();
+                        break;
+                }
+            }
+        });
 
         // 시스템 테마 변경 감지
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
@@ -1917,9 +4269,47 @@
         // 테마 초기화 (먼저 적용하여 깜빡임 방지)
         applyTheme(loadTheme());
 
+        // 정렬 옵션 초기화
+        currentSort = loadSortOption();
+        sortSelect.value = currentSort;
+
         // 할 일 데이터 로드 및 렌더링
         todos = loadTodos();
         renderTodos();
+
+        // 초기 ARIA 상태 설정
+        updateFilterAriaStates();
+
+        // 격언 초기화
+        displayQuote();
+
+        // 실행 취소 버튼 상태 초기화
+        updateUndoButton();
+
+        // 격언 텍스트 전환 스타일 설정
+        quoteText.style.transition = 'opacity 0.2s ease';
+        quoteAuthor.style.transition = 'opacity 0.2s ease';
+
+        // 터치 이벤트 설정 (모바일)
+        setupTouchEvents();
+
+        // 뷰포트 높이 CSS 변수 설정 (모바일 브라우저 주소창 대응)
+        function setViewportHeight() {
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        setViewportHeight();
+        window.addEventListener('resize', setViewportHeight);
+
+        // 모바일에서 더블탭 확대 방지
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, { passive: false });
     </script>
 </body>
 </html>
