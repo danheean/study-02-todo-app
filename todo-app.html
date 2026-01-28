@@ -1,9 +1,137 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" dir="ltr">
 <head>
+    <!-- 기본 메타 태그 -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>할 일 관리</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- SEO 기본 메타 태그 -->
+    <title>할 일 관리 - 스마트한 일정 관리 앱 | Todo App</title>
+    <meta name="description" content="효율적인 할 일 관리 웹앱입니다. 카테고리별 분류, 진행률 대시보드, 검색 기능, 다크모드를 지원합니다. 무료로 사용하세요!">
+    <meta name="keywords" content="할일관리, todo, 투두리스트, 일정관리, 업무관리, 태스크관리, 생산성, productivity, task manager">
+    <meta name="author" content="Todo App">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+
+    <!-- 언어 및 지역 설정 -->
+    <meta name="language" content="Korean">
+    <meta name="geo.region" content="KR">
+    <meta name="geo.placename" content="South Korea">
+
+    <!-- 캐노니컬 URL -->
+    <link rel="canonical" href="https://example.com/todo-app">
+
+    <!-- Open Graph (Facebook, LinkedIn 등) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="할 일 관리">
+    <meta property="og:title" content="할 일 관리 - 스마트한 일정 관리 앱">
+    <meta property="og:description" content="효율적인 할 일 관리 웹앱입니다. 카테고리별 분류, 진행률 대시보드, 검색, 다크모드 지원.">
+    <meta property="og:url" content="https://example.com/todo-app">
+    <meta property="og:image" content="https://example.com/images/todo-app-og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="할 일 관리 앱 스크린샷">
+    <meta property="og:locale" content="ko_KR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="할 일 관리 - 스마트한 일정 관리 앱">
+    <meta name="twitter:description" content="효율적인 할 일 관리 웹앱. 카테고리, 대시보드, 검색, 다크모드 지원.">
+    <meta name="twitter:image" content="https://example.com/images/todo-app-twitter.png">
+    <meta name="twitter:image:alt" content="할 일 관리 앱">
+
+    <!-- 모바일 앱 메타 태그 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="할 일 관리">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="할 일 관리">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- 테마 색상 -->
+    <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1e3a5f" media="(prefers-color-scheme: dark)">
+    <meta name="msapplication-TileColor" content="#2563eb">
+
+    <!-- 파비콘 (실제 배포 시 파일 추가 필요) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+
+    <!-- Preconnect (외부 리소스 사용 시) -->
+    <!-- <link rel="preconnect" href="https://fonts.googleapis.com"> -->
+
+    <!-- 구조화된 데이터 (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "할 일 관리",
+        "alternateName": "Todo App",
+        "description": "효율적인 할 일 관리 웹앱입니다. 카테고리별 분류, 진행률 대시보드, 검색 기능, 다크모드를 지원합니다.",
+        "url": "https://example.com/todo-app",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web Browser",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "KRW"
+        },
+        "featureList": [
+            "할 일 추가/수정/삭제",
+            "카테고리별 분류 (업무, 개인, 공부)",
+            "진행률 대시보드",
+            "검색 기능",
+            "정렬 옵션",
+            "다크 모드",
+            "키보드 단축키",
+            "모바일 최적화"
+        ],
+        "inLanguage": "ko-KR",
+        "author": {
+            "@type": "Organization",
+            "name": "Todo App Team"
+        },
+        "datePublished": "2024-01-01",
+        "dateModified": "2024-01-28"
+    }
+    </script>
+
+    <!-- FAQ 구조화 데이터 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "할 일 관리 앱은 무료인가요?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "네, 할 일 관리 앱은 완전 무료입니다. 별도의 가입이나 결제 없이 바로 사용할 수 있습니다."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "데이터는 어디에 저장되나요?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "모든 데이터는 브라우저의 로컬 스토리지에 저장됩니다. 서버에 전송되지 않아 개인정보가 안전합니다."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "모바일에서도 사용할 수 있나요?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "네, 반응형 디자인으로 모바일, 태블릿, 데스크톱 모든 기기에서 최적화되어 있습니다."
+                }
+            }
+        ]
+    }
+    </script>
+
     <style>
         /* ============================================================
            기본 스타일 리셋 및 CSS 변수
@@ -470,7 +598,7 @@
         }
 
         .input-form select {
-            padding: 14px 18px;
+            padding: 14px 36px 14px 18px;
             border: 2px solid var(--border-color);
             border-radius: 12px;
             font-size: 1rem;
@@ -922,6 +1050,26 @@
         .todo-item .category-tag.공부 {
             background-color: var(--category-study-bg);
             color: var(--category-study);
+        }
+
+        /* 생성 시간 표시 */
+        .todo-item .todo-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            padding: 4px 8px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            opacity: 0.8;
+            transition: opacity var(--transition);
+        }
+
+        .todo-item:hover .todo-time {
+            opacity: 1;
+        }
+
+        .todo-item.completed .todo-time {
+            opacity: 0.5;
         }
 
         /* 액션 버튼 */
@@ -1533,6 +1681,225 @@
         }
 
         /* ============================================================
+           데이터 관리 스타일
+           ============================================================ */
+        .data-management {
+            display: flex;
+            gap: 12px;
+            padding: 16px 32px;
+            background: var(--bg-footer);
+            border-top: 1px solid var(--border-light);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .data-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-container);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .data-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .data-btn:active {
+            transform: scale(0.98);
+        }
+
+        .data-btn .icon {
+            font-size: 1.1rem;
+        }
+
+        .data-btn.export-btn:hover {
+            border-color: var(--category-personal);
+            color: var(--category-personal);
+        }
+
+        .data-btn.import-btn:hover {
+            border-color: var(--category-work);
+            color: var(--category-work);
+        }
+
+        .data-btn.clear-btn {
+            border-color: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .data-btn.clear-btn:hover {
+            border-color: var(--danger);
+            background: var(--danger-light);
+        }
+
+        /* 숨겨진 파일 입력 */
+        .hidden-input {
+            display: none;
+        }
+
+        /* 가져오기 확인 모달 */
+        .import-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .import-modal.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .import-modal-content {
+            background: var(--bg-container);
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .import-modal.visible .import-modal-content {
+            transform: scale(1);
+        }
+
+        .import-modal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .import-modal-message {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .import-modal-info {
+            background: var(--gray-100);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+
+        .import-modal-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            color: var(--text-secondary);
+        }
+
+        .import-modal-info-item strong {
+            color: var(--text-primary);
+        }
+
+        .import-modal-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .import-modal-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .import-modal-options input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .import-modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .import-modal-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .import-modal-btn.cancel {
+            background: var(--gray-200);
+            border: none;
+            color: var(--text-secondary);
+        }
+
+        .import-modal-btn.cancel:hover {
+            background: var(--gray-300);
+        }
+
+        .import-modal-btn.confirm {
+            background: var(--primary);
+            border: none;
+            color: white;
+        }
+
+        .import-modal-btn.confirm:hover {
+            background: var(--primary-dark);
+        }
+
+        /* 반응형 */
+        @media (max-width: 640px) {
+            .data-management {
+                padding: 12px 16px;
+                gap: 8px;
+            }
+
+            .data-btn {
+                flex: 1;
+                min-width: 100px;
+                padding: 12px 16px;
+                justify-content: center;
+            }
+
+            .data-btn span:not(.icon) {
+                display: none;
+            }
+
+            .data-btn .icon {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ============================================================
            푸터 스타일
            ============================================================ */
         footer {
@@ -1791,7 +2158,7 @@
 
             .input-form select {
                 width: 100%;
-                padding: 16px;
+                padding: 16px 36px 16px 16px;
                 font-size: 16px;
                 min-height: 52px;
             }
@@ -1896,8 +2263,14 @@
                 order: 2;
             }
 
-            .todo-item .actions {
+            .todo-item .todo-time {
                 order: 3;
+                font-size: 0.7rem;
+                padding: 3px 6px;
+            }
+
+            .todo-item .actions {
+                order: 4;
                 width: 100%;
                 justify-content: flex-end;
                 gap: 8px;
@@ -2095,6 +2468,11 @@
             .todo-item .btn {
                 padding: 10px 16px;
                 font-size: 0.85rem;
+            }
+
+            .todo-item .todo-time {
+                font-size: 0.65rem;
+                padding: 2px 5px;
             }
 
             /* 통계 */
@@ -2365,7 +2743,15 @@
         }
     </style>
 </head>
-<body>
+<body itemscope itemtype="https://schema.org/WebApplication">
+    <!-- JavaScript 비활성화 시 메시지 -->
+    <noscript>
+        <div style="background:#fef3c7;color:#92400e;padding:20px;text-align:center;font-family:sans-serif;">
+            <strong>JavaScript가 필요합니다.</strong><br>
+            이 앱을 사용하려면 브라우저에서 JavaScript를 활성화해주세요.
+        </div>
+    </noscript>
+
     <!-- 스킵링크: 키보드 사용자를 위한 빠른 탐색 -->
     <nav class="skip-links" aria-label="빠른 탐색">
         <a href="#todoInput" class="skip-link">할 일 입력으로 건너뛰기</a>
@@ -2375,7 +2761,8 @@
     <!-- 스크린리더 실시간 알림 영역 -->
     <div id="liveRegion" class="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <div class="container" role="application" aria-label="할 일 관리 앱">
+    <!-- 메인 앱 컨테이너 -->
+    <article class="container" role="application" aria-label="할 일 관리 앱" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
         <!-- 격언 배너 -->
         <div class="quote-banner" id="quoteBanner" role="complementary" aria-label="오늘의 명언">
             <p class="quote-text" id="quoteText">시작이 반이다.</p>
@@ -2386,7 +2773,7 @@
         <!-- 헤더: 앱 제목 및 진행률 -->
         <header role="banner">
             <div class="header-top">
-                <h1 id="appTitle">할 일 관리</h1>
+                <h1 id="appTitle" itemprop="name">할 일 관리</h1>
                 <button class="theme-toggle ripple-container" id="themeToggle" aria-label="다크 모드로 전환 (Alt+D)" aria-pressed="false">
                     <span class="theme-toggle-label" id="themeLabel">다크</span>
                     <div class="theme-toggle-track">
@@ -2550,6 +2937,23 @@
             </section>
         </main>
 
+        <!-- 데이터 관리 -->
+        <section class="data-management" aria-label="데이터 관리">
+            <button class="data-btn export-btn" id="exportBtn" aria-label="데이터 내보내기 (JSON)">
+                <span class="icon">📤</span>
+                <span>내보내기</span>
+            </button>
+            <button class="data-btn import-btn" id="importBtn" aria-label="데이터 가져오기 (JSON)">
+                <span class="icon">📥</span>
+                <span>가져오기</span>
+            </button>
+            <button class="data-btn clear-btn" id="clearBtn" aria-label="모든 데이터 삭제">
+                <span class="icon">🗑️</span>
+                <span>전체 삭제</span>
+            </button>
+            <input type="file" id="importFile" class="hidden-input" accept=".json,application/json">
+        </section>
+
         <!-- 푸터: 통계 정보 -->
         <footer role="contentinfo">
             <div class="stats" aria-label="통계 정보">
@@ -2574,7 +2978,7 @@
                 </div>
             </div>
         </footer>
-    </div>
+    </article>
 
     <!-- 토스트 알림 컨테이너 -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
@@ -2587,6 +2991,41 @@
             <p class="encouragement-message" id="encouragementMessage">할 일을 완료했습니다!</p>
             <p class="encouragement-stats" id="encouragementStats">오늘 3개 완료!</p>
             <button class="encouragement-close" id="encouragementClose">계속하기</button>
+        </div>
+    </div>
+
+    <!-- 가져오기 확인 모달 -->
+    <div class="import-modal" id="importModal" role="dialog" aria-labelledby="importModalTitle" aria-modal="true">
+        <div class="import-modal-content">
+            <h2 class="import-modal-title">
+                <span>📥</span> 데이터 가져오기
+            </h2>
+            <p class="import-modal-message">가져올 파일의 정보:</p>
+            <div class="import-modal-info">
+                <div class="import-modal-info-item">
+                    <span>할 일 개수:</span>
+                    <strong id="importCount">0</strong>
+                </div>
+                <div class="import-modal-info-item">
+                    <span>완료된 항목:</span>
+                    <strong id="importCompleted">0</strong>
+                </div>
+            </div>
+            <p class="import-modal-message">가져오기 방식을 선택하세요:</p>
+            <div class="import-modal-options">
+                <label>
+                    <input type="radio" name="importMode" value="merge" checked>
+                    기존 데이터와 병합
+                </label>
+                <label>
+                    <input type="radio" name="importMode" value="replace">
+                    기존 데이터 대체 (덮어쓰기)
+                </label>
+            </div>
+            <div class="import-modal-buttons">
+                <button class="import-modal-btn cancel" id="importCancel">취소</button>
+                <button class="import-modal-btn confirm" id="importConfirm">가져오기</button>
+            </div>
         </div>
     </div>
 
@@ -2745,6 +3184,20 @@
         const undoBtn = document.getElementById('undoBtn');
         const undoCount = document.getElementById('undoCount');
 
+        // 데이터 관리 요소
+        const exportBtn = document.getElementById('exportBtn');
+        const importBtn = document.getElementById('importBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const importFile = document.getElementById('importFile');
+        const importModal = document.getElementById('importModal');
+        const importCount = document.getElementById('importCount');
+        const importCompleted = document.getElementById('importCompleted');
+        const importCancel = document.getElementById('importCancel');
+        const importConfirm = document.getElementById('importConfirm');
+
+        // 가져오기 임시 데이터
+        let pendingImportData = null;
+
         // ------------------------------------------------------------
         // 유틸리티 함수
         // ------------------------------------------------------------
@@ -2766,6 +3219,298 @@
                     func.apply(this, args);
                 }, delay);
             };
+        }
+
+        /**
+         * 스로틀 함수
+         * 일정 시간 간격으로만 함수 실행 (연속 호출 제한)
+         * @param {Function} func - 실행할 함수
+         * @param {number} limit - 실행 간격 (ms)
+         * @returns {Function} 스로틀이 적용된 함수
+         */
+        function throttle(func, limit) {
+            let inThrottle;
+            return function (...args) {
+                if (!inThrottle) {
+                    func.apply(this, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            };
+        }
+
+        /**
+         * requestAnimationFrame 기반 렌더링 최적화
+         * 브라우저 리페인트 주기에 맞춰 함수 실행
+         * @param {Function} func - 실행할 함수
+         * @returns {Function} RAF가 적용된 함수
+         */
+        function rafThrottle(func) {
+            let rafId = null;
+            return function (...args) {
+                if (rafId) return;
+                rafId = requestAnimationFrame(() => {
+                    func.apply(this, args);
+                    rafId = null;
+                });
+            };
+        }
+
+        /**
+         * 상대적 시간 포맷팅
+         * @param {number} timestamp - 밀리초 타임스탬프
+         * @returns {string} 상대적 시간 문자열
+         */
+        function formatRelativeTime(timestamp) {
+            const now = Date.now();
+            const time = typeof timestamp === 'string' ? new Date(timestamp).getTime() : timestamp;
+            const diff = now - time;
+
+            const MINUTE = 60 * 1000;
+            const HOUR = 60 * MINUTE;
+            const DAY = 24 * HOUR;
+            const WEEK = 7 * DAY;
+
+            // 1분 미만
+            if (diff < MINUTE) {
+                return '방금 전';
+            }
+
+            // 1시간 미만
+            if (diff < HOUR) {
+                const minutes = Math.floor(diff / MINUTE);
+                return `${minutes}분 전`;
+            }
+
+            // 24시간 미만
+            if (diff < DAY) {
+                const hours = Math.floor(diff / HOUR);
+                return `${hours}시간 전`;
+            }
+
+            // 7일 미만
+            if (diff < WEEK) {
+                const days = Math.floor(diff / DAY);
+                return `${days}일 전`;
+            }
+
+            // 7일 이상: YYYY-MM-DD 형식
+            const date = new Date(time);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // ------------------------------------------------------------
+        // 성능 최적화: 통계 캐시
+        // ------------------------------------------------------------
+        let statsCache = {
+            total: 0,
+            completed: 0,
+            work: 0,
+            personal: 0,
+            study: 0,
+            workCompleted: 0,
+            personalCompleted: 0,
+            studyCompleted: 0,
+            todayAdded: 0,
+            isDirty: true // 캐시 무효화 플래그
+        };
+
+        /**
+         * 통계 캐시 무효화
+         */
+        function invalidateStatsCache() {
+            statsCache.isDirty = true;
+        }
+
+        /**
+         * 통계 계산 (캐시 사용)
+         * 한 번의 순회로 모든 통계 계산
+         */
+        function calculateStats() {
+            if (!statsCache.isDirty) {
+                return statsCache;
+            }
+
+            const today = new Date().toDateString();
+            let total = 0, completed = 0;
+            let work = 0, personal = 0, study = 0;
+            let workCompleted = 0, personalCompleted = 0, studyCompleted = 0;
+            let todayAdded = 0;
+
+            // 단일 루프로 모든 통계 계산 (O(n))
+            for (let i = 0; i < todos.length; i++) {
+                const todo = todos[i];
+                total++;
+
+                if (todo.completed) completed++;
+
+                switch (todo.category) {
+                    case '업무':
+                        work++;
+                        if (todo.completed) workCompleted++;
+                        break;
+                    case '개인':
+                        personal++;
+                        if (todo.completed) personalCompleted++;
+                        break;
+                    case '공부':
+                        study++;
+                        if (todo.completed) studyCompleted++;
+                        break;
+                }
+
+                if (new Date(todo.createdAt).toDateString() === today) {
+                    todayAdded++;
+                }
+            }
+
+            // 캐시 업데이트
+            statsCache = {
+                total, completed,
+                work, personal, study,
+                workCompleted, personalCompleted, studyCompleted,
+                todayAdded,
+                isDirty: false
+            };
+
+            return statsCache;
+        }
+
+        // ------------------------------------------------------------
+        // 성능 최적화: DocumentFragment 생성기
+        // ------------------------------------------------------------
+
+        /**
+         * 할 일 아이템 요소 생성
+         * @param {Object} todo - 할 일 객체
+         * @param {boolean} isDraggable - 드래그 가능 여부
+         * @param {boolean} isTouch - 터치 디바이스 여부
+         * @returns {HTMLElement} 할 일 아이템 요소
+         */
+        function createTodoElement(todo, isDraggable, isTouch) {
+            const div = document.createElement('div');
+            div.className = `todo-item ${todo.completed ? 'completed' : ''} ${isDraggable ? 'draggable' : ''} ${isTouch ? 'swipeable' : ''}`;
+            div.dataset.id = todo.id;
+            div.setAttribute('role', 'listitem');
+            div.setAttribute('aria-label', `${todo.text}, ${todo.category}, ${todo.completed ? '완료됨' : '미완료'}`);
+
+            if (isDraggable) {
+                div.draggable = true;
+            }
+
+            // innerHTML 대신 DOM API 사용
+            const fragment = document.createDocumentFragment();
+
+            // 스와이프 완료 표시 (터치)
+            if (isTouch) {
+                const swipeComplete = document.createElement('div');
+                swipeComplete.className = 'swipe-action-complete';
+                swipeComplete.setAttribute('aria-hidden', 'true');
+                swipeComplete.textContent = '✓';
+                fragment.appendChild(swipeComplete);
+            }
+
+            // 드래그 핸들
+            if (isDraggable) {
+                const handle = document.createElement('span');
+                handle.className = 'drag-handle';
+                handle.setAttribute('aria-hidden', 'true');
+                handle.textContent = '⋮⋮';
+                fragment.appendChild(handle);
+            }
+
+            // 체크박스 래퍼
+            const checkWrapper = document.createElement('div');
+            checkWrapper.className = 'checkbox-wrapper';
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = todo.completed;
+            checkbox.dataset.action = 'toggle';
+            checkbox.setAttribute('aria-label', `${todo.text} ${todo.completed ? '완료 취소' : '완료로 표시'}`);
+            checkWrapper.appendChild(checkbox);
+            fragment.appendChild(checkWrapper);
+
+            // 할 일 텍스트
+            const textSpan = document.createElement('span');
+            textSpan.className = 'todo-text';
+            textSpan.dataset.action = 'edit-start';
+            textSpan.innerHTML = highlightSearchText(todo.text, searchQuery);
+            fragment.appendChild(textSpan);
+
+            // 카테고리 태그
+            const categorySpan = document.createElement('span');
+            categorySpan.className = `category-tag ${todo.category}`;
+            categorySpan.setAttribute('aria-label', `카테고리: ${todo.category}`);
+            categorySpan.textContent = todo.category;
+            fragment.appendChild(categorySpan);
+
+            // 생성 시간 표시
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'todo-time';
+            timeSpan.setAttribute('aria-label', `생성 시간: ${new Date(todo.createdAt).toLocaleString('ko-KR')}`);
+            timeSpan.textContent = formatRelativeTime(todo.createdAt);
+            fragment.appendChild(timeSpan);
+
+            // 액션 버튼들
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'actions';
+
+            const editBtn = document.createElement('button');
+            editBtn.className = 'btn edit-btn';
+            editBtn.dataset.action = 'edit-start';
+            editBtn.setAttribute('aria-label', `${todo.text} 수정`);
+            editBtn.textContent = '수정';
+            actionsDiv.appendChild(editBtn);
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'btn delete-btn';
+            deleteBtn.dataset.action = 'delete';
+            deleteBtn.setAttribute('aria-label', `${todo.text} 삭제`);
+            deleteBtn.textContent = '삭제';
+            actionsDiv.appendChild(deleteBtn);
+
+            fragment.appendChild(actionsDiv);
+
+            // 스와이프 삭제 표시 (터치)
+            if (isTouch) {
+                const swipeDelete = document.createElement('div');
+                swipeDelete.className = 'swipe-action';
+                swipeDelete.setAttribute('aria-hidden', 'true');
+                swipeDelete.textContent = '🗑️';
+                fragment.appendChild(swipeDelete);
+            }
+
+            div.appendChild(fragment);
+            return div;
+        }
+
+        /**
+         * DocumentFragment를 사용한 할 일 목록 렌더링
+         * @param {Array} filteredTodos - 필터링된 할 일 배열
+         */
+        function renderTodoList(filteredTodos) {
+            const isDraggable = currentSort === 'manual';
+            const isTouch = isTouchDevice();
+
+            // DocumentFragment 사용하여 DOM 조작 최소화
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 0; i < filteredTodos.length; i++) {
+                const todoElement = createTodoElement(filteredTodos[i], isDraggable, isTouch);
+                fragment.appendChild(todoElement);
+            }
+
+            // 한 번에 DOM에 추가
+            todoList.innerHTML = '';
+            todoList.appendChild(fragment);
+
+            // 드래그앤드롭 이벤트 등록 (수동 정렬일 때만)
+            if (isDraggable) {
+                setupDragAndDrop();
+            }
         }
 
         // ------------------------------------------------------------
@@ -3246,6 +3991,271 @@
         }
 
         // ------------------------------------------------------------
+        // 데이터 관리 함수 (내보내기/가져오기)
+        // ------------------------------------------------------------
+
+        /**
+         * 데이터를 JSON 파일로 내보내기
+         */
+        function exportData() {
+            try {
+                if (todos.length === 0) {
+                    showToast('warning', '내보내기 실패', '내보낼 데이터가 없습니다.');
+                    announce('내보낼 데이터가 없습니다');
+                    return;
+                }
+
+                // 내보내기 데이터 구조
+                const exportObj = {
+                    version: '1.0',
+                    exportDate: new Date().toISOString(),
+                    appName: '할 일 관리',
+                    data: {
+                        todos: todos,
+                        settings: {
+                            theme: currentTheme,
+                            sortOption: currentSort
+                        }
+                    }
+                };
+
+                // JSON 문자열로 변환
+                const jsonString = JSON.stringify(exportObj, null, 2);
+
+                // Blob 생성 및 다운로드
+                const blob = new Blob([jsonString], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+
+                // 파일명 생성 (날짜 포함)
+                const date = new Date();
+                const dateStr = `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
+                const filename = `todo-backup-${dateStr}.json`;
+
+                // 다운로드 링크 생성 및 클릭
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // URL 해제
+                URL.revokeObjectURL(url);
+
+                showToast('success', '내보내기 완료', `${todos.length}개의 할 일이 저장되었습니다.`);
+                announce(`${todos.length}개의 할 일을 내보냈습니다`);
+            } catch (error) {
+                console.error('내보내기 오류:', error);
+                showToast('warning', '내보내기 실패', '파일 저장 중 오류가 발생했습니다.');
+            }
+        }
+
+        /**
+         * 파일 선택 다이얼로그 열기
+         */
+        function openImportDialog() {
+            importFile.value = ''; // 같은 파일 다시 선택 가능하도록
+            importFile.click();
+        }
+
+        /**
+         * 파일 읽기 및 검증
+         */
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // 파일 타입 확인
+            if (!file.name.endsWith('.json')) {
+                showToast('warning', '잘못된 파일', 'JSON 파일만 가져올 수 있습니다.');
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = (event) => {
+                try {
+                    const content = event.target.result;
+                    const data = JSON.parse(content);
+
+                    // 데이터 검증
+                    if (!validateImportData(data)) {
+                        showToast('warning', '잘못된 형식', '올바른 할 일 데이터 파일이 아닙니다.');
+                        return;
+                    }
+
+                    // 가져올 데이터 저장
+                    pendingImportData = data;
+
+                    // 모달에 정보 표시
+                    const importTodos = data.data?.todos || data.todos || data;
+                    const todoArray = Array.isArray(importTodos) ? importTodos : [];
+                    const completedCount = todoArray.filter(t => t.completed).length;
+
+                    importCount.textContent = todoArray.length;
+                    importCompleted.textContent = completedCount;
+
+                    // 모달 표시
+                    showImportModal();
+                } catch (error) {
+                    console.error('파일 파싱 오류:', error);
+                    showToast('warning', '파싱 오류', 'JSON 파일을 읽을 수 없습니다.');
+                }
+            };
+
+            reader.onerror = () => {
+                showToast('warning', '읽기 오류', '파일을 읽는 중 오류가 발생했습니다.');
+            };
+
+            reader.readAsText(file);
+        }
+
+        /**
+         * 가져오기 데이터 검증
+         */
+        function validateImportData(data) {
+            // 새 형식 (version 포함)
+            if (data.version && data.data?.todos) {
+                return Array.isArray(data.data.todos);
+            }
+
+            // 구 형식 (todos 배열 직접)
+            if (data.todos && Array.isArray(data.todos)) {
+                return true;
+            }
+
+            // 단순 배열
+            if (Array.isArray(data)) {
+                return data.every(item =>
+                    item.hasOwnProperty('text') &&
+                    item.hasOwnProperty('category')
+                );
+            }
+
+            return false;
+        }
+
+        /**
+         * 가져오기 모달 표시
+         */
+        function showImportModal() {
+            importModal.classList.add('visible');
+        }
+
+        /**
+         * 가져오기 모달 닫기
+         */
+        function hideImportModal() {
+            importModal.classList.remove('visible');
+            pendingImportData = null;
+        }
+
+        /**
+         * 가져오기 실행
+         */
+        function executeImport() {
+            if (!pendingImportData) return;
+
+            try {
+                // 가져오기 모드 확인
+                const modeRadio = document.querySelector('input[name="importMode"]:checked');
+                const mode = modeRadio ? modeRadio.value : 'merge';
+
+                // 데이터 추출
+                let importTodos;
+                if (pendingImportData.version && pendingImportData.data?.todos) {
+                    importTodos = pendingImportData.data.todos;
+                } else if (pendingImportData.todos) {
+                    importTodos = pendingImportData.todos;
+                } else {
+                    importTodos = pendingImportData;
+                }
+
+                // Undo 스택에 현재 상태 저장
+                saveToUndoStack();
+
+                if (mode === 'replace') {
+                    // 대체 모드: 기존 데이터 삭제 후 새 데이터 추가
+                    todos = importTodos.map(todo => ({
+                        ...todo,
+                        id: todo.id || Date.now() + Math.random()
+                    }));
+                } else {
+                    // 병합 모드: 기존 데이터에 새 데이터 추가 (중복 제외)
+                    const existingTexts = new Set(todos.map(t => t.text.toLowerCase()));
+                    const newTodos = importTodos.filter(t =>
+                        !existingTexts.has(t.text.toLowerCase())
+                    ).map(todo => ({
+                        ...todo,
+                        id: Date.now() + Math.random() // 새 ID 부여
+                    }));
+
+                    todos = [...newTodos, ...todos];
+                }
+
+                // 저장 및 렌더링
+                saveTodos(todos);
+                renderTodos();
+
+                // 모달 닫기
+                hideImportModal();
+
+                // 결과 알림
+                const count = importTodos.length;
+                const modeText = mode === 'replace' ? '대체' : '병합';
+                showToast('success', '가져오기 완료', `${count}개의 할 일을 ${modeText}했습니다.`);
+                announce(`${count}개의 할 일을 가져왔습니다`);
+
+                // 설정도 가져오기 (대체 모드일 때만)
+                if (mode === 'replace' && pendingImportData.data?.settings) {
+                    const settings = pendingImportData.data.settings;
+                    if (settings.theme) {
+                        applyTheme(settings.theme);
+                        saveTheme(settings.theme);
+                    }
+                    if (settings.sortOption) {
+                        currentSort = settings.sortOption;
+                        saveSortOption(settings.sortOption);
+                        sortSelect.value = settings.sortOption;
+                    }
+                }
+            } catch (error) {
+                console.error('가져오기 오류:', error);
+                showToast('warning', '가져오기 실패', '데이터 처리 중 오류가 발생했습니다.');
+            }
+        }
+
+        /**
+         * 모든 데이터 삭제
+         */
+        function clearAllData() {
+            if (todos.length === 0) {
+                showToast('info', '삭제할 데이터 없음', '이미 비어있습니다.');
+                return;
+            }
+
+            // 확인 대화상자
+            const confirmed = confirm(
+                `정말로 모든 할 일 ${todos.length}개를 삭제하시겠습니까?\n\n` +
+                '이 작업은 되돌리기(Ctrl+Z)로 복구할 수 있습니다.'
+            );
+
+            if (!confirmed) return;
+
+            // Undo 스택에 현재 상태 저장
+            saveToUndoStack();
+
+            // 데이터 삭제
+            const count = todos.length;
+            todos = [];
+            saveTodos(todos);
+            renderTodos();
+
+            showToast('success', '삭제 완료', `${count}개의 할 일이 삭제되었습니다.`);
+            announce(`모든 할 일 ${count}개가 삭제되었습니다`);
+        }
+
+        // ------------------------------------------------------------
         // 터치 제스처 관련 함수 (모바일)
         // ------------------------------------------------------------
 
@@ -3593,6 +4603,8 @@
         // ------------------------------------------------------------
         function saveTodos(todos) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+            // 통계 캐시 무효화
+            invalidateStatsCache();
         }
 
         function loadTodos() {
@@ -3817,17 +4829,16 @@
         }
 
         // ------------------------------------------------------------
-        // UI 렌더링 함수
+        // UI 렌더링 함수 (DocumentFragment 최적화)
         // ------------------------------------------------------------
         function renderTodos() {
             const filteredTodos = getFilteredTodos();
 
-            // 검색 결과 정보 업데이트
-            if (searchQuery) {
+            // 검색 결과 정보 업데이트 (classList 토글 사용)
+            const hasSearch = !!searchQuery;
+            searchResultInfo.classList.toggle('visible', hasSearch);
+            if (hasSearch) {
                 searchResultCount.textContent = filteredTodos.length;
-                searchResultInfo.classList.add('visible');
-            } else {
-                searchResultInfo.classList.remove('visible');
             }
 
             // 할 일 목록이 비어있는 경우
@@ -3842,44 +4853,12 @@
                 }
                 todoList.innerHTML = `<div class="empty-message">${emptyMsg}</div>`;
             } else {
-                // 드래그 가능 여부 (수동 정렬일 때만)
-                const isDraggable = currentSort === 'manual';
-                // 터치 디바이스 여부
-                const isTouch = isTouchDevice();
-
-                // 할 일 목록 렌더링 (검색어 하이라이트 적용)
-                todoList.innerHTML = filteredTodos.map((todo, index) => `
-                    <div class="todo-item ${todo.completed ? 'completed' : ''} ${isDraggable ? 'draggable' : ''} ${isTouch ? 'swipeable' : ''}"
-                         data-id="${todo.id}"
-                         role="listitem"
-                         aria-label="${escapeHtml(todo.text)}, ${todo.category}, ${todo.completed ? '완료됨' : '미완료'}"
-                         ${isDraggable ? 'draggable="true"' : ''}>
-                        ${isTouch ? '<div class="swipe-action-complete" aria-hidden="true">✓</div>' : ''}
-                        ${isDraggable ? '<span class="drag-handle" aria-hidden="true">⋮⋮</span>' : ''}
-                        <div class="checkbox-wrapper">
-                            <input type="checkbox"
-                                   ${todo.completed ? 'checked' : ''}
-                                   data-action="toggle"
-                                   aria-label="${escapeHtml(todo.text)} ${todo.completed ? '완료 취소' : '완료로 표시'}">
-                        </div>
-                        <span class="todo-text" data-action="edit-start">${highlightSearchText(todo.text, searchQuery)}</span>
-                        <span class="category-tag ${todo.category}" aria-label="카테고리: ${todo.category}">${todo.category}</span>
-                        <div class="actions">
-                            <button class="btn edit-btn" data-action="edit-start" aria-label="${escapeHtml(todo.text)} 수정">수정</button>
-                            <button class="btn delete-btn" data-action="delete" aria-label="${escapeHtml(todo.text)} 삭제">삭제</button>
-                        </div>
-                        ${isTouch ? '<div class="swipe-action" aria-hidden="true">🗑️</div>' : ''}
-                    </div>
-                `).join('');
-
-                // 드래그앤드롭 이벤트 등록 (수동 정렬일 때만)
-                if (isDraggable) {
-                    setupDragAndDrop();
-                }
+                // DocumentFragment를 사용한 최적화된 렌더링
+                renderTodoList(filteredTodos);
             }
 
-            // 통계 업데이트
-            updateStats();
+            // 통계 업데이트 (RAF 사용)
+            requestAnimationFrame(updateStats);
         }
 
         /**
@@ -3969,32 +4948,34 @@
         }
 
         // ------------------------------------------------------------
-        // 통계 업데이트 함수
+        // 통계 업데이트 함수 (캐시 최적화)
         // ------------------------------------------------------------
+        // 원 둘레 상수 (미리 계산)
+        const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 60;
+
         function updateStats() {
-            const total = todos.length;
-            const completed = todos.filter(t => t.completed).length;
+            // 캐시된 통계 사용 (단일 루프로 모든 통계 계산)
+            const stats = calculateStats();
+            const { total, completed, work, personal, study,
+                    workCompleted, personalCompleted, studyCompleted, todayAdded } = stats;
 
-            // 카테고리별 통계
-            const workTodos = todos.filter(t => t.category === '업무');
-            const personalTodos = todos.filter(t => t.category === '개인');
-            const studyTodos = todos.filter(t => t.category === '공부');
+            // 진행률 계산
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
 
-            const work = workTodos.length;
-            const personal = personalTodos.length;
-            const study = studyTodos.length;
+            // 진행률 색상 클래스 결정
+            let colorClass;
+            if (percent === 100 && total > 0) {
+                colorClass = 'complete';
+            } else if (percent >= 70) {
+                colorClass = 'high';
+            } else if (percent >= 40) {
+                colorClass = 'medium';
+            } else {
+                colorClass = 'low';
+            }
 
-            const workCompleted = workTodos.filter(t => t.completed).length;
-            const personalCompleted = personalTodos.filter(t => t.completed).length;
-            const studyCompleted = studyTodos.filter(t => t.completed).length;
-
-            // 오늘 추가된 할 일 개수
-            const today = new Date().toDateString();
-            const todayAdded = todos.filter(t =>
-                new Date(t.createdAt).toDateString() === today
-            ).length;
-
-            // 기본 통계
+            // ========== 배치 DOM 업데이트 ==========
+            // 기본 통계 (textContent는 innerHTML보다 빠름)
             totalCount.textContent = total;
             completedCount.textContent = completed;
             workCount.textContent = work;
@@ -4007,61 +4988,34 @@
             countPersonal.textContent = personal;
             countStudy.textContent = study;
 
-            // 진행률 계산
-            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+            // 진행률 텍스트
             progressPercent.textContent = percent;
             progressDetail.textContent = `${completed} / ${total} 완료`;
-            progressBar.style.width = `${percent}%`;
-
-            // 진행률에 따른 색상 변경
-            progressBar.classList.remove('low', 'medium', 'high', 'complete');
-            if (percent === 100 && total > 0) {
-                progressBar.classList.add('complete');
-            } else if (percent >= 70) {
-                progressBar.classList.add('high');
-            } else if (percent >= 40) {
-                progressBar.classList.add('medium');
-            } else {
-                progressBar.classList.add('low');
-            }
-
-            // ========== 대시보드 업데이트 ==========
-
-            // 오늘 추가 개수
+            overallPercent.textContent = percent;
             todayCount.textContent = todayAdded;
 
-            // 전체 원형 진행률
-            overallPercent.textContent = percent;
+            // 스타일 업데이트 (리플로우 최소화를 위해 그룹화)
+            progressBar.style.width = `${percent}%`;
+            progressBar.className = `progress-bar ${colorClass}`;
 
-            // 원형 프로그레스 바 업데이트 (원 둘레 = 2 * π * r = 2 * 3.14159 * 60 ≈ 377)
-            const circumference = 2 * Math.PI * 60; // 반지름 60
-            const offset = circumference - (percent / 100) * circumference;
+            // 원형 진행률 업데이트
+            const offset = CIRCLE_CIRCUMFERENCE - (percent / 100) * CIRCLE_CIRCUMFERENCE;
             circleProgress.style.strokeDashoffset = offset;
+            circleProgress.className = `progress ${colorClass}`;
 
-            // 원형 진행률 색상
-            circleProgress.classList.remove('low', 'medium', 'high', 'complete');
-            if (percent === 100 && total > 0) {
-                circleProgress.classList.add('complete');
-            } else if (percent >= 70) {
-                circleProgress.classList.add('high');
-            } else if (percent >= 40) {
-                circleProgress.classList.add('medium');
-            } else {
-                circleProgress.classList.add('low');
-            }
-
-            // 카테고리별 진행률
+            // 카테고리별 진행률 (미리 계산)
             const workPercent = work === 0 ? 0 : Math.round((workCompleted / work) * 100);
             const personalPercent = personal === 0 ? 0 : Math.round((personalCompleted / personal) * 100);
             const studyPercent = study === 0 ? 0 : Math.round((studyCompleted / study) * 100);
 
+            // 카테고리 프로그레스 바
             workProgress.style.width = `${workPercent}%`;
-            workStats.textContent = `${workCompleted}/${work} 완료 (${workPercent}%)`;
-
             personalProgress.style.width = `${personalPercent}%`;
-            personalStats.textContent = `${personalCompleted}/${personal} 완료 (${personalPercent}%)`;
-
             studyProgress.style.width = `${studyPercent}%`;
+
+            // 카테고리 통계 텍스트
+            workStats.textContent = `${workCompleted}/${work} 완료 (${workPercent}%)`;
+            personalStats.textContent = `${personalCompleted}/${personal} 완료 (${personalPercent}%)`;
             studyStats.textContent = `${studyCompleted}/${study} 완료 (${studyPercent}%)`;
         }
 
@@ -4195,12 +5149,28 @@
             }
         });
 
+        // 데이터 관리 버튼 이벤트
+        exportBtn.addEventListener('click', exportData);
+        importBtn.addEventListener('click', openImportDialog);
+        clearBtn.addEventListener('click', clearAllData);
+        importFile.addEventListener('change', handleFileSelect);
+        importCancel.addEventListener('click', hideImportModal);
+        importConfirm.addEventListener('click', executeImport);
+
+        // 가져오기 모달 외부 클릭 시 닫기
+        importModal.addEventListener('click', (e) => {
+            if (e.target === importModal) {
+                hideImportModal();
+            }
+        });
+
         // 전역 키보드 단축키
         document.addEventListener('keydown', (e) => {
             // Escape: 모달 닫기
             if (e.key === 'Escape') {
                 closeKeyboardHelp();
                 hideEncouragement();
+                hideImportModal();
                 return;
             }
 
