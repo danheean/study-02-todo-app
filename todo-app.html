@@ -1014,16 +1014,26 @@
 
         /* 수정 모드 카테고리 선택 */
         .todo-item .edit-category {
-            padding: 8px 12px;
+            padding: 8px 30px 8px 12px;
             border: 2px solid var(--primary);
             border-radius: 8px;
             font-size: 0.85rem;
             outline: none;
-            background: var(--bg-container);
+            background-color: var(--bg-container);
             color: var(--text-primary);
             cursor: pointer;
             transition: background var(--transition-theme), color var(--transition-theme);
             min-width: 80px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        [data-theme="dark"] .todo-item .edit-category {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23aaa' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
         }
 
         .todo-item .edit-category:focus {
@@ -4995,7 +5005,7 @@
 
             if (isSwiping) {
                 const deltaX = touchCurrentX - touchStartX;
-                const todoId = parseInt(swipingElement.dataset.id);
+                const todoId = Number(swipingElement.dataset.id);
 
                 // 왼쪽으로 스와이프 (삭제)
                 if (deltaX < -SWIPE_THRESHOLD) {
@@ -5167,8 +5177,8 @@
 
             todoItem.classList.remove('drag-over');
 
-            const draggedId = parseInt(draggedItem.dataset.id);
-            const targetId = parseInt(todoItem.dataset.id);
+            const draggedId = Number(draggedItem.dataset.id);
+            const targetId = Number(todoItem.dataset.id);
 
             // 배열에서 위치 변경
             const draggedIndex = todos.findIndex(t => t.id === draggedId);
@@ -5511,16 +5521,16 @@
             const filterTabs = document.getElementById('filterTabs');
             if (!filterTabs) return;
 
-            const currentFilter = currentFilter || '전체';
+            const activeFilter = currentFilter || '전체';
             filterTabs.innerHTML = '';
 
             // "전체" 탭
             const allTab = document.createElement('button');
             allTab.type = 'button';
-            allTab.className = currentFilter === '전체' ? 'active' : '';
+            allTab.className = activeFilter === '전체' ? 'active' : '';
             allTab.setAttribute('data-filter', '전체');
             allTab.setAttribute('role', 'tab');
-            allTab.setAttribute('aria-selected', currentFilter === '전체' ? 'true' : 'false');
+            allTab.setAttribute('aria-selected', activeFilter === '전체' ? 'true' : 'false');
             allTab.setAttribute('aria-controls', 'todoList');
             allTab.innerHTML = `전체<span class="count-badge" id="countAll" aria-label="개수">0</span>`;
             filterTabs.appendChild(allTab);
@@ -5529,10 +5539,10 @@
             config.categories.forEach(cat => {
                 const tab = document.createElement('button');
                 tab.type = 'button';
-                tab.className = currentFilter === cat.name ? 'active' : '';
+                tab.className = activeFilter === cat.name ? 'active' : '';
                 tab.setAttribute('data-filter', cat.name);
                 tab.setAttribute('role', 'tab');
-                tab.setAttribute('aria-selected', currentFilter === cat.name ? 'true' : 'false');
+                tab.setAttribute('aria-selected', activeFilter === cat.name ? 'true' : 'false');
                 tab.setAttribute('aria-controls', 'todoList');
                 tab.innerHTML = `${cat.name}<span class="count-badge" id="count${cat.id.charAt(0).toUpperCase() + cat.id.slice(1)}" aria-label="개수">0</span>`;
                 filterTabs.appendChild(tab);
@@ -6032,7 +6042,8 @@
 
                 // 카테고리 업데이트 (제공된 경우)
                 if (newCategory) {
-                    const validCategories = ['업무', '개인', '공부'];
+                    const config = loadCategoriesConfig();
+                    const validCategories = config.categories.map(c => c.name);
                     if (validCategories.includes(newCategory)) {
                         todo.category = newCategory;
                     }
@@ -6154,19 +6165,34 @@
         // 수정 모드로 전환
         function startEditMode(todoId) {
             const todo = todos.find(t => t.id === todoId);
-            if (!todo) return;
+            if (!todo) {
+                console.error('startEditMode: todo not found', todoId);
+                return;
+            }
 
             const element = document.querySelector(`[data-id="${todoId}"]`);
-            if (!element) return;
+            if (!element) {
+                console.error('startEditMode: element not found', todoId);
+                return;
+            }
 
             const textSpan = element.querySelector('.todo-text');
             const categoryTag = element.querySelector('.category-tag');
             const actionsDiv = element.querySelector('.actions');
 
+            if (!textSpan) {
+                console.error('startEditMode: textSpan not found');
+                return;
+            }
+            if (!actionsDiv) {
+                console.error('startEditMode: actionsDiv not found');
+                return;
+            }
+
             // 카테고리 선택 옵션 생성
-            const categories = ['업무', '개인', '공부'];
-            const categoryOptions = categories.map(cat =>
-                `<option value="${cat}" ${cat === todo.category ? 'selected' : ''}>${cat}</option>`
+            const config = loadCategoriesConfig();
+            const categoryOptions = config.categories.map(cat =>
+                `<option value="${cat.name}" ${cat.name === todo.category ? 'selected' : ''}>${cat.name}</option>`
             ).join('');
 
             // 텍스트와 카테고리를 입력 필드로 교체
@@ -6179,20 +6205,35 @@
                 </div>
             `;
 
+            // outerHTML 변경 후 요소를 다시 쿼리
+            const updatedElement = document.querySelector(`[data-id="${todoId}"]`);
+            if (!updatedElement) {
+                console.error('startEditMode: updatedElement not found after outerHTML change');
+                return;
+            }
+
             // 기존 카테고리 태그 숨기기
-            if (categoryTag) {
-                categoryTag.style.display = 'none';
+            const updatedCategoryTag = updatedElement.querySelector('.category-tag');
+            if (updatedCategoryTag) {
+                updatedCategoryTag.style.display = 'none';
             }
 
             // 버튼 교체
-            actionsDiv.innerHTML = `
-                <button class="btn save-btn" data-action="edit-save">저장</button>
-                <button class="btn cancel-btn" data-action="edit-cancel">취소</button>
-            `;
+            const updatedActionsDiv = updatedElement.querySelector('.actions');
+            if (updatedActionsDiv) {
+                updatedActionsDiv.innerHTML = `
+                    <button class="btn save-btn" data-action="edit-save">저장</button>
+                    <button class="btn cancel-btn" data-action="edit-cancel">취소</button>
+                `;
+            }
 
             // 입력 필드에 포커스
-            const input = element.querySelector('.edit-input');
-            const categorySelect = element.querySelector('.edit-category');
+            const input = updatedElement.querySelector('.edit-input');
+            const categorySelect = updatedElement.querySelector('.edit-category');
+            if (!input || !categorySelect) {
+                console.error('startEditMode: input or categorySelect not found', { input, categorySelect });
+                return;
+            }
             input.focus();
             input.select();
 
@@ -6361,7 +6402,7 @@
             const todoItem = e.target.closest('.todo-item');
             if (!todoItem) return;
 
-            const todoId = parseInt(todoItem.dataset.id);
+            const todoId = Number(todoItem.dataset.id);
             const action = e.target.dataset.action;
 
             switch (action) {
@@ -6396,7 +6437,7 @@
             // 이미 수정 모드인 경우 무시
             if (todoItem.querySelector('.edit-input')) return;
 
-            const todoId = parseInt(todoItem.dataset.id);
+            const todoId = Number(todoItem.dataset.id);
             startEditMode(todoId);
         });
 
@@ -6628,6 +6669,128 @@
             }
             lastTouchEnd = now;
         }, { passive: false });
+
+        // ============================================================
+        // 🧪 자동 테스트 (개발용 - 나중에 삭제)
+        // ============================================================
+        function runAutoTest() {
+            const results = [];
+            const log = (msg, pass) => {
+                results.push({ msg, pass });
+                console.log((pass ? '✅' : '❌') + ' ' + msg);
+            };
+
+            try {
+                // 1. 기본 함수 확인
+                log('loadCategoriesConfig 함수 존재', typeof loadCategoriesConfig === 'function');
+                log('startEditMode 함수 존재', typeof startEditMode === 'function');
+                log('editTodo 함수 존재', typeof editTodo === 'function');
+                log('renderTodos 함수 존재', typeof renderTodos === 'function');
+
+                // 2. 카테고리 설정 확인
+                const config = loadCategoriesConfig();
+                log('카테고리 설정 로드 (' + config.categories.length + '개)', config.categories.length >= 3);
+
+                // 3. todos 배열 확인
+                log('todos 배열 존재 (' + todos.length + '개)', Array.isArray(todos));
+
+                // 4. DOM 요소 확인
+                log('todoList 요소 존재', !!document.getElementById('todoList'));
+                log('filterTabs 요소 존재', !!document.getElementById('filterTabs'));
+                log('settingsModal 요소 존재', !!document.getElementById('settingsModal'));
+
+                // 5. 수정 버튼 테스트
+                const firstTodo = document.querySelector('.todo-item');
+                if (firstTodo) {
+                    const editBtn = firstTodo.querySelector('[data-action="edit-start"]');
+                    log('수정 버튼 존재', !!editBtn);
+
+                    if (editBtn) {
+                        const todoId = Number(firstTodo.dataset.id);
+                        log('할 일 ID: ' + todoId, !isNaN(todoId));
+
+                        // 수정 모드 진입 테스트
+                        try {
+                            startEditMode(todoId);
+
+                            // outerHTML 변경 후 요소를 다시 찾아야 함
+                            const updatedTodo = document.querySelector(`[data-id="${todoId}"]`);
+                            const editInput = updatedTodo ? updatedTodo.querySelector('.edit-input') : null;
+                            const editCategory = updatedTodo ? updatedTodo.querySelector('.edit-category') : null;
+
+                            log('수정 모드 진입 성공', !!editInput);
+                            log('카테고리 선택 박스 존재', !!editCategory);
+
+                            if (editCategory) {
+                                const optionCount = editCategory.options.length;
+                                log('카테고리 옵션 수: ' + optionCount, optionCount >= 3);
+                            }
+
+                            // 원래 상태로 복원
+                            renderTodos();
+                            log('렌더링 복원 성공', true);
+                        } catch (e) {
+                            log('수정 모드 오류: ' + e.message, false);
+                        }
+                    }
+                } else {
+                    log('할 일이 없음 - 테스트 데이터 필요', false);
+                }
+
+                // 6. 설정 모달 테스트
+                try {
+                    showSettingsModal();
+                    log('설정 모달 열기 성공', settingsModal.classList.contains('visible'));
+
+                    // 카테고리 목록 렌더링 확인
+                    const categoryItems = categoryList.querySelectorAll('.category-item');
+                    log('카테고리 목록 렌더링 (' + categoryItems.length + '개)', categoryItems.length >= 3);
+
+                    hideSettingsModal();
+                    log('설정 모달 닫기 성공', !settingsModal.classList.contains('visible'));
+                } catch (e) {
+                    log('설정 모달 오류: ' + e.message, false);
+                }
+
+            } catch (e) {
+                log('테스트 실행 오류: ' + e.message, false);
+            }
+
+            // 결과 표시
+            showTestResults(results);
+        }
+
+        function showTestResults(results) {
+            const passed = results.filter(r => r.pass).length;
+            const total = results.length;
+
+            const modal = document.createElement('div');
+            modal.id = 'testResultModal';
+            modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:99999;display:flex;align-items:center;justify-content:center;';
+
+            const content = document.createElement('div');
+            content.style.cssText = 'background:white;padding:24px;border-radius:12px;max-width:500px;max-height:80vh;overflow-y:auto;';
+
+            let html = '<h2 style="margin:0 0 16px;font-size:1.3rem;">🧪 테스트 결과: ' + passed + '/' + total + '</h2>';
+            html += '<div style="font-size:0.9rem;">';
+            results.forEach(r => {
+                html += '<div style="padding:6px 0;border-bottom:1px solid #eee;">' +
+                        (r.pass ? '✅' : '❌') + ' ' + r.msg + '</div>';
+            });
+            html += '</div>';
+            html += '<button onclick="document.getElementById(\'testResultModal\').remove()" style="margin-top:16px;padding:10px 24px;background:#3b82f6;color:white;border:none;border-radius:8px;cursor:pointer;font-size:1rem;">닫기</button>';
+
+            content.innerHTML = html;
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+        }
+
+        // 테스트 버튼 추가
+        const testBtn = document.createElement('button');
+        testBtn.textContent = '🧪 테스트';
+        testBtn.style.cssText = 'position:fixed;bottom:140px;right:20px;z-index:9999;padding:10px 16px;background:#f59e0b;color:white;border:none;border-radius:8px;cursor:pointer;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,0.2);';
+        testBtn.onclick = runAutoTest;
+        document.body.appendChild(testBtn);
     </script>
 </body>
 </html>
